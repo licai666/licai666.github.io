@@ -177,9 +177,11 @@ footer.site-footer{
 .ai-panel-close:active{transform:scale(.9);}
 .ai-panel-body{padding:14px 16px; font-size:13px; color:var(--body); flex:1; overflow-y:auto;}
 .ai-panel-placeholder{margin:0; color:var(--benchmark);}
+.ai-msg{margin:0 0 10px; line-height:1.6;}
+.ai-msg.q{color:var(--benchmark);}
 .ai-panel-input{display:flex; border-top:1px solid rgba(35,33,28,.1);}
 .ai-panel-input input{flex:1; border:none; padding:10px 12px; font-size:13px; background:transparent;}
-.ai-panel-input button{border:none; background:var(--band-deep); padding:0 14px; cursor:not-allowed; color:var(--benchmark);}
+.ai-panel-input button{border:none; background:var(--band-deep); padding:0 14px; cursor:pointer; color:var(--ink);}
 
 /* 全站滚动浮现：MOTION-SPEC 分节入场——700ms，位移弹簧 cubic-bezier(.34,1.56,.64,1) 上浮32px
    （该缓动曲线本身自带越过终点再回落，天然产生「冲过头再回弹」，与参数表约3px过冲的描述吻合）；
@@ -591,11 +593,11 @@ html.op-motion #op-panel{opacity:0;}
     <button type="button" class="ai-panel-close" data-action="close-ai-panel">×</button>
   </div>
   <div class="ai-panel-body">
-    <p class="ai-panel-placeholder">本节仅为入口壳，AI 问答尚未接线（见 BUILD-NOTES）</p>
+    <p class="ai-panel-placeholder">按简历内容回答，答不出会明说。可以问：回测收益多少？会哪些技能？论文是什么？</p>
   </div>
   <div class="ai-panel-input">
-    <input type="text" disabled placeholder="本节仅为入口壳，AI 问答尚未接线（见 BUILD-NOTES）">
-    <button type="button" disabled>发送</button>
+    <input type="text" id="ai-input" placeholder="按简历内容回答，答不出会明说。可以问：回测收益多少？会哪些技能？论文是什么？">
+    <button type="button" id="ai-send">发送</button>
   </div>
 </div>
 
@@ -647,6 +649,59 @@ html.op-motion #op-panel{opacity:0;}
   if (closeBtn && panel) {
     closeBtn.addEventListener('click', function(){ panel.hidden = true; });
   }
+
+
+  // 问简历：按简历内容关键词作答，答不出明说
+  var AI_QA = [
+    {k:['收益','年化','回报'], a:'板块轮动回测（2014-2026）：策略年化收益 10.53%，同期 SPY 13.03%；期末净值 3.33（SPY 4.35）。跑输基准，如实标注。'},
+    {k:['回撤'], a:'板块轮动策略最大回撤 -28.6%，SPY 为 -33.7%，回撤更浅。'},
+    {k:['夏普','sharpe'], a:'板块轮动夏普比率 0.61，SPY 为 0.74。'},
+    {k:['数据库','数据量','多少行','sqlite'], a:'板块数据库用 SQLite 管理 11 只行业 ETF 与 SPY 的复权日线，累计 36,366 行、零重复，SQL 与 pandas 排名交叉验证一致。'},
+    {k:['backtrader','复刻'], a:'同一轮动策略用 Backtrader 复刻过：年化 10.34%，145 次调仓选股与 pandas 原版逐次一致，差异来自调仓时点口径。'},
+    {k:['调仓','选股','规则'], a:'轮动规则：按过去 126 个交易日涨幅排名，每月末选前三名等权持有，2014-2026 共调仓 145 次。'},
+    {k:['期权','yhs','交易系统'], a:'YHS 是 IBKR 美股期权模拟交易系统（模拟盘，非实盘）：上线首夜运行 5,268 个决策周期、零报错。细节见页面第一个项目。'},
+    {k:['情绪','新闻','舆情'], a:'新闻情绪是轮动回测的延伸实验：416 条真实财经新闻标题、词典法评分；8 个调仓月里 5 个月的选股名单因此变化。样本仅 8 个月，只作管道演示。'},
+    {k:['论文','r-svm','rsvm','发表'], a:'会议论文第二作者：Research on Phishing Website Detection Based on R-SVM Algorithm，JPCS 1757 (2021) 012058（EI 收录）。题目是钓鱼网页检测，实验数据为 KDD99 数据集。'},
+    {k:['毕设','毕业设计','影评','豆瓣'], a:'本科毕设：豆瓣 89.8 万条影评做 1-5 星分类，多项式朴素贝叶斯准确率 91.32%，为对比模型中最好。'},
+    {k:['技能','会什么','技术栈'], a:'主要技能：Python、SQL、pandas、NumPy、Backtrader、scikit-learn、SQLite/MySQL、Hadoop、Git、Linux；量化方面用过 IBKR API。页面“技能与证据”一节有逐项出处。'},
+    {k:['学校','教育','硕士','本科','毕业'], a:'硕士：北师香港浸会大学（BNBU）数据科学（量化金融与风险管理专修）在读；本科：湖南财政经济学院数据科学与大数据技术（理学学士），专业前 15%。'},
+    {k:['英语','雅思','ielts','语言'], a:'IELTS 6.0，大学英语四级。'},
+    {k:['实习','到岗','远程'], a:'求职意向：量化开发 / 系统研发实习，每周 3-4 天、可连续 3 个月以上，可远程，寒假可到深圳。'},
+    {k:['联系','邮箱','邮件','电话'], a:'邮箱：xlee37502@gmail.com。电话请见投递版简历 PDF（网站公开版未放手机号）。'},
+    {k:['github','代码','仓库','源码'], a:'代码在 GitHub：github.com/licai666。板块轮动仓库 us-sector-rotation，新闻情绪仓库 financial-news-sentiment；YHS 只展示、不公开源码。'},
+    {k:['hadoop','大数据'], a:'财经大数据工程综合训练（课程团队项目）：三节点 Hadoop 集群，HDFS + MapReduce 处理模拟交易数据，Python 写 MySQL 供查询。'},
+    {k:['竞赛','获奖','荣誉'], a:'湖南省大学生财务大数据应用能力竞赛省级二等奖（2020 年，两次）。'}
+  ];
+  var aiBody = panel.querySelector('.ai-panel-body');
+  var aiInput = document.getElementById('ai-input');
+  var aiSend = document.getElementById('ai-send');
+  function aiAsk(){
+    var q = (aiInput.value || '').trim();
+    if (!q) return;
+    var ph = aiBody.querySelector('.ai-panel-placeholder');
+    if (ph) ph.remove();
+    var qEl = document.createElement('p');
+    qEl.className = 'ai-msg q';
+    qEl.textContent = '问：' + q;
+    aiBody.appendChild(qEl);
+    var low = q.toLowerCase();
+    var ans = '';
+    for (var i = 0; i < AI_QA.length; i++) {
+      for (var j = 0; j < AI_QA[i].k.length; j++) {
+        if (low.indexOf(AI_QA[i].k[j]) >= 0) { ans = AI_QA[i].a; break; }
+      }
+      if (ans) break;
+    }
+    if (!ans) ans = '这个问题简历里没有写，我不能编。你可以换个问法，比如问回测收益、技能、论文或实习安排。';
+    var aEl = document.createElement('p');
+    aEl.className = 'ai-msg';
+    aEl.textContent = ans;
+    aiBody.appendChild(aEl);
+    aiInput.value = '';
+    aiBody.scrollTop = aiBody.scrollHeight;
+  }
+  if (aiSend) aiSend.addEventListener('click', aiAsk);
+  if (aiInput) aiInput.addEventListener('keydown', function(e){ if (e.key === 'Enter') aiAsk(); });
 
   var dl = document.querySelector('[data-action="download-resume"]');
   if (dl) {
