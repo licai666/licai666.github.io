@@ -292,7 +292,7 @@ html.op-motion #op-panel{opacity:0;}
   </div>
   <nav class="topbar-right">
     <div class="lang-switch"><span class="active">简</span><span class="pending" title="待三语实译">EN</span><span class="pending" title="待三语实译">繁</span></div>
-    <button type="button" class="btn-download" data-action="download-resume" title="PDF 生成留给后续节，见 BUILD-NOTES">下载简历</button>
+    <button type="button" class="btn-download" data-action="download-resume" title="下载简历 PDF">下载简历</button>
   </nav>
 </header>
 
@@ -651,7 +651,7 @@ html.op-motion #op-panel{opacity:0;}
   var dl = document.querySelector('[data-action="download-resume"]');
   if (dl) {
     dl.addEventListener('click', function(){
-      alert('PDF 生成留给后续节实现（见 BUILD-NOTES.md）。');
+      window.open('resume.pdf', '_blank');
     });
   }
 
