@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李家伟 · 交互式简历</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --paper:#FDFAF1; --band:#F7F2E7; --band-deep:#F3EDDD;
+  --ink:#23211C; --body:#454139; --accent:#BC5633;
+  --positive:#38714A; --benchmark:#96958F;
+  --radius-card:12px; --radius-pill:999px; --radius-tag:8px;
+  --shadow-1: 0 1px 2px rgba(35,33,28,.06);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper); color:var(--body);
+  font-family:"Noto Sans SC","Instrument Sans",-apple-system,sans-serif;
+  font-size:17px; line-height:1.7;
+}
+h1,h2,h3,h4{font-family:"Noto Serif SC",Georgia,serif; color:var(--ink); margin:0;}
+.section-label{font-weight:600; font-size:24px; margin-bottom:8px;}
+.section-hint{font-size:13px; color:var(--benchmark); margin:0 0 20px;}
+
+header.topbar{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 48px; background:rgba(253,250,241,.92);
+  backdrop-filter:saturate(120%) blur(6px);
+  border-bottom:1px solid rgba(35,33,28,.08);
+}
+.brand{display:flex; align-items:baseline; gap:12px;}
+.brand .name{font-family:"Noto Serif SC",Georgia,serif; font-weight:700; font-size:20px; color:var(--ink);}
+.brand .role{font-size:13px; color:var(--benchmark);}
+.brand .role b{color:var(--body); font-weight:500;}
+nav.topbar-right{display:flex; align-items:center; gap:28px;}
+.lang-switch{display:flex; gap:16px; font-family:"JetBrains Mono",monospace; font-size:13px;}
+.lang-switch span{padding-bottom:3px; color:var(--benchmark); transition:color .25s cubic-bezier(.22,1,.36,1);}
+.lang-switch span.active{color:var(--ink); border-bottom:2px solid var(--accent); font-weight:600;}
+.lang-switch span.pending{cursor:not-allowed; opacity:.55;}
+.btn-download{
+  font-size:14px; font-weight:600; color:#fff; background:var(--accent);
+  border:none; border-radius:var(--radius-pill); padding:10px 20px; cursor:pointer;
+  transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s cubic-bezier(.22,1,.36,1);
+}
+.btn-download:hover{box-shadow:0 4px 14px rgba(188,86,51,.35);}
+.btn-download:active{transform:scale(.97);}
+
+main.hero{padding:88px 48px 40px; max-width:1120px; margin:0 auto;}
+.select-toggle{
+  display:inline-flex; border:1px solid rgba(35,33,28,.14);
+  border-radius:var(--radius-pill); padding:4px;
+  font-family:"JetBrains Mono",monospace; font-size:12px; margin-bottom:28px; cursor:pointer;
+}
+.select-toggle span{padding:6px 14px; border-radius:var(--radius-pill); color:var(--benchmark);}
+.select-toggle span.active{background:var(--band-deep); color:var(--ink); font-weight:600;}
+
+h1.slogan{font-weight:600; font-size:clamp(32px,4.2vw,55px); line-height:1.3; margin:0 0 20px; max-width:720px;}
+h1.slogan em{font-style:normal; color:var(--accent);}
+p.sub{font-size:18px; max-width:620px; margin:0 0 40px;}
+
+.figure-row{
+  display:grid; grid-template-columns:repeat(5,1fr);
+  border-top:1px solid rgba(35,33,28,.12); border-bottom:1px solid rgba(35,33,28,.12);
+  margin-bottom:24px;
+}
+.figure{padding:22px 20px; border-right:1px solid rgba(35,33,28,.12);}
+.figure:last-child{border-right:none;}
+.figure .value{font-family:"JetBrains Mono",monospace; font-weight:600; font-size:26px; color:var(--ink); display:block; white-space:nowrap;}
+.figure .bench{font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--body); display:block; margin-top:2px;}
+.figure .label{font-size:13px; color:var(--benchmark); margin-top:8px; display:block; line-height:1.4;}
+
+.intent-line{
+  display:flex; align-items:center; gap:10px;
+  font-family:"JetBrains Mono",monospace; font-size:14px; color:var(--body);
+  background:var(--band); border-radius:var(--radius-tag); padding:14px 18px; max-width:720px;
+}
+.intent-line .dot{width:8px; height:8px; border-radius:50%; background:var(--positive); flex:none;}
+
+.projects-section, .skills-section, .timeline-section{
+  max-width:1120px; margin:0 auto; padding:40px 48px;
+}
+.project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+.project-card{
+  background:var(--band); border-radius:var(--radius-card); padding:28px;
+  box-shadow:var(--shadow-1); display:flex; flex-direction:column; gap:12px;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s cubic-bezier(.22,1,.36,1);
+}
+.project-card:hover{transform:translateY(-4px); box-shadow:0 6px 20px rgba(35,33,28,.14);}
+.card-tag{
+  font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--accent);
+  text-transform:uppercase; letter-spacing:.04em;
+}
+.card-title{font-size:20px; margin-top:6px;}
+.card-subtitle{font-size:13px; color:var(--benchmark); margin:4px 0 0;}
+ul.summary-list, ul.detail-list{margin:0; padding-left:1.1em;}
+ul.summary-list li, ul.detail-list li{margin-bottom:8px;}
+p.caveat{
+  font-size:13px; color:var(--body); background:var(--band-deep);
+  border-radius:var(--radius-tag); padding:10px 12px; margin:0;
+}
+.btn-expand, .btn-collapse{
+  align-self:flex-start; font-family:"JetBrains Mono",monospace; font-size:12px;
+  background:none; border:1px solid rgba(35,33,28,.2); border-radius:var(--radius-pill);
+  padding:6px 14px; cursor:pointer; color:var(--ink);
+  transition:transform .25s cubic-bezier(.22,1,.36,1), border-color .25s cubic-bezier(.22,1,.36,1);
+}
+.btn-expand:active, .btn-collapse:active{transform:scale(.97);}
+.card-controls{display:flex; justify-content:flex-end;}
+
+/* 卡片展开/收起过渡：max-height+opacity 可过渡，取代 display:none/block（display 无法过渡） */
+.detail-only{
+  max-height:0; opacity:0; overflow:hidden;
+  transition:max-height .4s cubic-bezier(.22,1,.36,1), opacity .3s cubic-bezier(.22,1,.36,1);
+}
+/* 全局「展开全部」态：展开所有 detail-only 元素；本地已单独展开的卡片不受「收起」影响 */
+body[data-mode="expanded"] .project-card:not([data-expanded="false"]) .detail-only,
+body[data-mode="expanded"] .project-card[data-expanded="true"] .detail-only,
+.project-card[data-expanded="true"] .detail-only{max-height:560px; opacity:1;}
+body[data-mode="expanded"] .project-card .btn-expand{display:none;}
+.project-card[data-expanded="true"] .btn-expand{display:none;}
+
+.skill-flow{display:flex; flex-wrap:wrap; gap:10px;}
+.skill-pill{display:flex; flex-direction:column; align-items:flex-start;}
+.skill-tag{
+  font-family:"JetBrains Mono",monospace; font-size:13px; background:var(--band);
+  border:1px solid rgba(35,33,28,.14); border-radius:var(--radius-tag);
+  padding:8px 14px; cursor:pointer; color:var(--ink);
+}
+.skill-pill[data-open="true"] .skill-tag{border-color:var(--accent); font-weight:600;}
+.skill-pill[data-open="true"] .skill-evidence{max-height:260px; opacity:1;}
+.skill-evidence{
+  margin-top:8px; font-size:13px; background:var(--band-deep);
+  border-radius:var(--radius-tag); padding:10px 14px; max-width:420px;
+}
+.skill-evidence ul{margin:0; padding-left:1.1em;}
+.skill-tag{transition:transform .25s cubic-bezier(.22,1,.36,1), border-color .25s cubic-bezier(.22,1,.36,1);}
+.skill-tag:active{transform:scale(.97);}
+
+.timeline-list{display:flex; flex-direction:column; gap:20px; border-left:2px solid rgba(35,33,28,.12); padding-left:24px;}
+.timeline-org{font-size:17px;}
+.timeline-role{margin:4px 0; font-size:15px;}
+.timeline-note{font-size:13px; color:var(--benchmark); margin:0;}
+
+footer.site-footer{
+  max-width:1120px; margin:0 auto; padding:32px 48px 56px;
+  border-top:1px solid rgba(35,33,28,.12);
+}
+.footer-contact{display:flex; gap:20px; font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--body); margin-bottom:10px;}
+.footer-ai-note{font-size:12px; color:var(--benchmark); max-width:720px; margin:0;}
+
+.ai-fab{
+  position:fixed; right:28px; bottom:28px; background:var(--ink); color:var(--paper);
+  border-radius:var(--radius-pill); padding:14px 22px; font-size:14px; font-weight:600;
+  box-shadow:0 4px 16px rgba(35,33,28,.18); display:flex; align-items:center; gap:8px;
+  cursor:pointer; border:none; z-index:30;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .25s cubic-bezier(.22,1,.36,1);
+}
+.ai-fab:hover{transform:translateY(-4px); box-shadow:0 8px 22px rgba(35,33,28,.26);}
+.ai-fab:active{transform:scale(.97);}
+.ai-fab .dot{width:6px; height:6px; border-radius:50%; background:#E7D9B8;}
+[hidden]{display:none!important}
+.ai-panel{
+  position:fixed; right:28px; bottom:92px; width:320px; max-height:420px;
+  background:var(--paper); border:1px solid rgba(35,33,28,.14); border-radius:var(--radius-card);
+  box-shadow:0 8px 28px rgba(35,33,28,.18); display:flex; flex-direction:column; z-index:30;
+  overflow:hidden;
+}
+.ai-panel-head{display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid rgba(35,33,28,.1); font-weight:600;}
+.ai-panel-close{background:none; border:none; font-size:18px; cursor:pointer; color:var(--ink); transition:transform .2s cubic-bezier(.22,1,.36,1);}
+.ai-panel-close:active{transform:scale(.9);}
+.ai-panel-body{padding:14px 16px; font-size:13px; color:var(--body); flex:1; overflow-y:auto;}
+.ai-panel-placeholder{margin:0; color:var(--benchmark);}
+.ai-panel-input{display:flex; border-top:1px solid rgba(35,33,28,.1);}
+.ai-panel-input input{flex:1; border:none; padding:10px 12px; font-size:13px; background:transparent;}
+.ai-panel-input button{border:none; background:var(--band-deep); padding:0 14px; cursor:not-allowed; color:var(--benchmark);}
+
+/* 全站滚动浮现：MOTION-SPEC 分节入场——700ms，位移弹簧 cubic-bezier(.34,1.56,.64,1) 上浮32px
+   （该缓动曲线本身自带越过终点再回落，天然产生「冲过头再回弹」，与参数表约3px过冲的描述吻合）；
+   透明度 easeOut(.22,1,.36,1)；每节只浮现一次，由 JS 用 IntersectionObserver 触发后 unobserve 实现 */
+.reveal{opacity:0; transform:translateY(32px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.34,1.56,.64,1);}
+.reveal.in-view{opacity:1; transform:translateY(0);}
+
+@media (max-width: 860px){
+  header.topbar{padding:14px 20px;}
+  main.hero{padding:48px 20px 40px;}
+  .figure-row{grid-template-columns:repeat(2,1fr);}
+  .figure{border-right:none; border-bottom:1px solid rgba(35,33,28,.12);}
+  .project-grid{grid-template-columns:1fr;}
+  .projects-section,.skills-section,.timeline-section,footer.site-footer{padding:32px 20px;}
+}
+
+
+#op-track{position:relative;height:auto;}
+#op-stage{position:relative;height:100vh;overflow:hidden;background:var(--paper);}
+#op-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+#op-canvas{position:absolute;inset:0;width:100%;height:100%;display:none;}
+#op-vignette{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  --op-fog-r:10%;
+  background:radial-gradient(circle at 50% 42%, rgba(35,33,28,0) var(--op-fog-r), rgba(35,33,28,.62) 100%);
+}
+#op-head{position:absolute;top:18%;left:0;right:0;text-align:center;color:#fff;padding:0 20px;z-index:2;}
+#op-head .op-eb{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;text-shadow:0 1px 10px rgba(35,33,28,.5);margin-bottom:18px;}
+#op-head .op-h1{font-family:"Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(28px,4.2vw,52px);color:#fff;text-shadow:0 2px 20px rgba(35,33,28,.5);margin:0;}
+#op-head .op-h1 em{font-style:normal;color:var(--accent);}
+#op-head .op-hint{margin-top:20px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.26em;color:#fff;opacity:.85;text-shadow:0 1px 8px rgba(35,33,28,.5);}
+#op-panel{
+  position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;
+  background:var(--paper);opacity:1;padding:0 20px;
+}
+#op-panel .op-dash{width:min(880px,92vw);}
+#op-panel .op-eb2{display:flex;justify-content:space-between;align-items:baseline;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--benchmark);margin-bottom:10px;}
+#op-panel .op-sub{font-size:14px;color:var(--body);margin:0 0 18px;max-width:640px;}
+.op-line-svg{width:100%;height:auto;display:block;margin-bottom:12px;}
+#op-panel .op-figures{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(35,33,28,.12);border-bottom:1px solid rgba(35,33,28,.12);}
+#op-panel .op-fig{padding:16px 14px;border-right:1px solid rgba(35,33,28,.12);}
+#op-panel .op-fig:last-child{border-right:none;}
+#op-panel .op-fig .v{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:20px;color:var(--ink);display:block;white-space:nowrap;}
+#op-panel .op-fig .b{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--body);display:block;margin-top:2px;}
+#op-panel .op-fig .l{font-size:12px;color:var(--benchmark);margin-top:6px;display:block;line-height:1.4;}
+
+html.op-motion #op-track{height:220vh;}
+html.op-motion #op-stage{position:sticky;top:0;cursor:pointer;}
+html.op-motion #op-poster{display:none;}
+html.op-motion #op-canvas{display:block;}
+html.op-motion #op-panel{opacity:0;}
+
+@media (max-width:860px){
+  #op-panel .op-figures{grid-template-columns:repeat(2,1fr);}
+}
+
+</style>
+</head>
+<body data-mode="concise">
+
+
+<div id="op-track">
+  <div id="op-stage">
+    <img id="op-poster" src="opener/frames/f001.webp" alt="">
+    <canvas id="op-canvas"></canvas>
+    <div id="op-vignette"></div>
+    <div id="op-head">
+      <div class="op-eb">量化开发 / 系统研发实习生</div>
+      <h1 class="op-h1">用<em>可核验的数字</em>说话，<br>不是用形容词说话。</h1>
+      <div class="op-hint">点击任意处自动播放 · 或向下滚动</div>
+    </div>
+    <div id="op-panel">
+      <div class="op-dash">
+        <div class="op-eb2"><span>美股行业板块跟踪与轮动回测</span><span>Python · SQLite · Backtrader</span></div>
+        <p class="op-sub">年化收益 10.53%（SPY 13.03%），最大回撤 -28.6%（SPY -33.7%），夏普比率 0.61（SPY 0.74），期末净值 3.33（SPY 4.35）。</p>
+        <svg class="op-line-svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+          <path class="op-line" d="M4,104 C100,96 160,88 220,78 C280,68 320,74 370,58 C420,42 470,30 520,20 C550,14 580,10 596,6" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div class="op-figures">
+        <div class="op-fig">
+          <span class="v">10.53%</span>
+          <span class="b">(SPY 13.03%)</span>
+          <span class="l">板块轮动 · 年化收益</span>
+        </div>
+        <div class="op-fig">
+          <span class="v">3.33</span>
+          <span class="b">(SPY 4.35)</span>
+          <span class="l">板块轮动 · 期末净值</span>
+        </div>
+        <div class="op-fig">
+          <span class="v">-28.6%</span>
+          <span class="b">(SPY -33.7%)</span>
+          <span class="l">板块轮动 · 最大回撤</span>
+        </div>
+        <div class="op-fig">
+          <span class="v">0.61</span>
+          <span class="b">(SPY 0.74)</span>
+          <span class="l">板块轮动 · 夏普比率</span>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<header class="topbar">
+  <div class="brand">
+    <span class="name">李家伟</span>
+    <span class="role">求职意向：<b>量化开发 / 系统研发实习生</b></span>
+  </div>
+  <nav class="topbar-right">
+    <div class="lang-switch"><span class="active">简</span><span class="pending" title="待三语实译">EN</span><span class="pending" title="待三语实译">繁</span></div>
+    <button type="button" class="btn-download" data-action="download-resume" title="PDF 生成留给后续节，见 BUILD-NOTES">下载简历</button>
+  </nav>
+</header>
+
+<main class="hero">
+  <div class="select-toggle" data-action="global-toggle">
+    <span class="mode-concise active">关键结论</span>
+    <span class="mode-expanded">展开全部</span>
+  </div>
+
+  <h1 class="slogan">用<em>可核验的数字</em>说话，<br>不是用形容词说话。</h1>
+  <p class="sub">六个量化与数据项目，每条结论都能点开看到对应的具体数字与局限——包括跑输基准的部分。</p>
+
+  <div class="figure-row">
+        <div class="figure">
+          <span class="value">10.53%</span>
+          <span class="bench">(SPY 13.03%)</span>
+          <span class="label">板块轮动 · 年化收益</span>
+        </div>
+        <div class="figure">
+          <span class="value">3.33</span>
+          <span class="bench">(SPY 4.35)</span>
+          <span class="label">板块轮动 · 期末净值</span>
+        </div>
+        <div class="figure">
+          <span class="value">-28.6%</span>
+          <span class="bench">(SPY -33.7%)</span>
+          <span class="label">板块轮动 · 最大回撤</span>
+        </div>
+        <div class="figure">
+          <span class="value">0.61</span>
+          <span class="bench">(SPY 0.74)</span>
+          <span class="label">板块轮动 · 夏普比率</span>
+        </div>
+        <div class="figure">
+          <span class="value">5,268</span>
+          <span class="bench">0 报错</span>
+          <span class="label">YHS · 首夜运行周期</span>
+        </div></div>
+
+  <div class="intent-line">
+    <span class="dot"></span>
+    量化开发（测试）实习｜每周 3–4 天，可连续 3 个月以上｜可远程，寒假可到深圳
+  </div>
+</main>
+
+<section class="projects-section">
+  <h2 class="section-label">项目经历</h2>
+  <div class="project-grid">
+    <article class="project-card reveal" id="project-yhs" data-expanded="false">
+      <div class="card-head">
+        <span class="card-tag">实盘运营中</span>
+        <h3 class="card-title">1. 美股期权模拟交易系统（YHS）</h3>
+        <p class="card-subtitle">个人项目 · IBKR API · 持续运营中</p>
+      </div>
+      <ul class="summary-list"><li>独立设计并运行 IBKR 美股期权模拟交易系统，制定策略接口与验收标准；在模拟盘中按 SPX 盘中走势和波动幅度筛选期权结构。</li><li>上线首夜连续运行 5,268 个决策周期，零报错。</li><li>复核两笔蝶式组合的模拟开仓，按券商成交编号核对六条腿的方向、数量、价格与佣金，四项均相符——但本地账本的六条成交时间均比券商账户记录早 8 小时，甚至早于对应的交易信号，证据链存在待排查的异常，如实标注。</li></ul>
+      <p class="caveat">⚠ 六条腿成交时间异常（早于交易信号 8 小时）尚未排查清楚，这里如实说明，不代表系统已验证为完全可靠。</p>
+      
+          <ul class="detail-list detail-only"><li>价格快速波动时考虑单腐或方向性价差，盘面相对平稳时结合 GEX（Gamma 敏口）热力图评估铁鹰或蝶式组合。</li><li>参考市场新闻和情绪，手动调整模拟策略的信号规则；用隔夜持仓测试事件风险——遇美国 CPI 等重要数据公布，程序暂缓开仓；缺少财经日历时，程序单独标记数据缺失。</li><li>为 Grok 和 Muse 设计对照任务：隐藏既有策略结论，让模型独立读图判断；提供候选交易时，要求模型说明采纳、否决或调整仓位的理由；另由程序校验合约报价和计划时效。</li></ul>
+          <div class="card-controls detail-only">
+            <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
+          </div>
+      <button type="button" class="btn-expand" data-action="expand">展开全部细节 ▾</button>
+    </article>
+    <article class="project-card reveal" id="project-rotation" data-expanded="false">
+      <div class="card-head">
+        <span class="card-tag">完整回测工程</span>
+        <h3 class="card-title">2. 美股行业板块跟踪与轮动回测</h3>
+        <p class="card-subtitle">Python · SQLite · Backtrader</p>
+      </div>
+      <ul class="summary-list"><li>用 Python 和 SQLite 跟踪 11 只美股行业 ETF，以 SPY 为基准增量维护复权日线（累计 36,366 行、零重复）；按过去 126 个交易日的涨幅排名，每月末选出前三名等权持有，共 145 次调仓。</li><li>年化收益 10.53%（SPY 13.03%），最大回撤 -28.6%（SPY -33.7%），夏普比率 0.61（SPY 0.74），期末净值 3.33（SPY 4.35）。</li></ul>
+      <p class="caveat">⚠ 大多数月份跑输 SPY 基准（跑赢基准月份占比仅 44.76%），如实呈现，不做选择性展示。</p>
+      
+          <ul class="detail-list detail-only"><li>用 pandas 和 Backtrader 分别实现回测：145 次月末选出的前三名完全一致，但组合净值不同；逐日核对持仓，发现 pandas 原版把调仓日涨跌计入收盘价才选出的新组合，定位出两套实现的口径差异。</li><li>按现金、持仓和费用独立复算 Backtrader 每日净值；编写 4 项 Python 自动化测试，覆盖重复入库、数据源切换、复权价与日期边界，并用 SQL 和 pandas 交叉验证缺失或并列数据下的排名。</li><li>月胜率 59.44%，跑赢基准月份占比 44.76%；回测区间 2014-12-01 – 2026-11-30。</li></ul>
+          <div class="card-controls detail-only">
+            <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
+          </div>
+      <button type="button" class="btn-expand" data-action="expand">展开全部细节 ▾</button>
+    </article>
+    <article class="project-card reveal" id="project-news-sentiment" data-expanded="false">
+      <div class="card-head">
+        <span class="card-tag">回测延伸实验</span>
+        <h3 class="card-title">3. 金融新闻情绪与美股行业轮动</h3>
+        <p class="card-subtitle">文本分析 · 因子回测</p>
+      </div>
+      <ul class="summary-list"><li>将本科文本分析经验用于缺少人工情绪标签的英文财经新闻：编写采集程序，按 ETF 代码过滤标题并去重，用金融词典评分，在调仓日汇总各板块当月的新闻倾向。</li><li>在当月有新闻的同一组板块中比较两种选法：8 个调仓月里，加入新闻评分使 5 个月的动量前三名单发生变化；6 月末医疗取代工业，科技和能源保留。</li></ul>
+      <p class="caveat">⚠ 样本仅覆盖 8 个调仓月，规模小，作为同一回测体系上的延伸实验呈现，不作为稳定结论。</p>
+      
+      
+    </article>
+    <article class="project-card reveal" id="project-review-rating" data-expanded="false">
+      <div class="card-head">
+        <span class="card-tag">本科毕业设计</span>
+        <h3 class="card-title">4. 中文影评星级预测</h3>
+        <p class="card-subtitle">文本分类 · jieba 分词</p>
+      </div>
+      <ul class="summary-list"><li>用 Python 采集带评分的豆瓣影评（约 89.8 万条），以用户给出的 1–5 星作为监督学习标签；用 jieba 分词、过滤停用词，将评论转换为词频特征。</li><li>比较多项式朴素贝叶斯、支持向量机和 K 近邻，选用毕设实验中表现最好的朴素贝叶斯模型，准确率 91.32%，编写接收新影评并返回预测星级的函数。</li></ul>
+      
+      
+      
+    </article>
+    <article class="project-card reveal" id="project-r-svm" data-expanded="false">
+      <div class="card-head">
+        <span class="card-tag">会议论文 · 第二作者</span>
+        <h3 class="card-title">5. R-SVM 特征筛选与检测评估</h3>
+        <p class="card-subtitle">MATLAB · LIBSVM</p>
+      </div>
+      <ul class="summary-list"><li>在钓鱼网页数据上研究 R-SVM 特征筛选，使用 MATLAB 和 LIBSVM 比较分类器的检测误差与训练时间。</li><li>《基于 R-SVM 算法的钓鱼网页检测研究》，李家伟，第二作者。Journal of Physics: Conference Series，1757（2021），012058，EI Compendex 收录。DOI：10.1088/1742-6596/1757/1/012058。</li></ul>
+      
+      
+      
+    </article>
+    <article class="project-card reveal" id="project-hadoop" data-expanded="false">
+      <div class="card-head">
+        <span class="card-tag">课程团队项目</span>
+        <h3 class="card-title">6. 财经大数据工程综合训练</h3>
+        <p class="card-subtitle">Hadoop · HDFS · MapReduce</p>
+      </div>
+      <ul class="summary-list"><li>与同学搭建三节点 Hadoop 集群，用 HDFS 存储数据、MapReduce 离线分析模拟交易记录，并用 Python 将采集的数据写入 MySQL 供查询。</li></ul>
+      
+      
+      
+    </article></div>
+</section>
+
+<section class="skills-section reveal">
+  <h2 class="section-label">技能与证据</h2>
+  <p class="section-hint">点击任意标签，查看对应的项目证据与出处。</p>
+  <div class="skill-flow">
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">Python</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>板块轮动回测项目（pandas 实现）</li><li>中文影评毕设（特征工程与模型函数）</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">pandas</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>板块轮动回测项目：与 Backtrader 分别实现回测，定位调仓口径差异</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">NumPy</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>技能自述中与 pandas 并列，materials 未见独立项目级展开描述</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">Backtrader</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>板块轮动回测项目：与 pandas 互证，145 次月末选股一致但发现口径差异</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">scikit-learn</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>技能自述列出；中文影评毕设对比朴素贝叶斯 / SVM / K 近邻三种分类器</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">SQL</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>板块轮动回测项目：用 SQL 和 pandas 交叉验证缺失或并列数据下的排名</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">SQLite</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>板块轮动回测项目：用 SQLite 跟踪 11 只美股行业 ETF 的复权日线</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">MySQL</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>财经大数据工程综合训练：Python 将采集数据写入 MySQL 供查询</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">Hadoop（HDFS / MapReduce / YARN）</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>财经大数据工程综合训练：三节点 Hadoop 集群，HDFS 存储 + MapReduce 离线分析</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">Linux</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>技能自述列出，materials 未见独立项目级展开描述</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">Python unittest</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>板块轮动回测项目：编写 4 项自动化测试，覆盖重复入库、数据源切换、复权价与日期边界</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">Git</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>技能自述列出，materials 未见独立项目级展开描述</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">AI 辅助开发</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>YHS 项目：为 Grok 和 Muse 设计对照任务，多 AI 协作开发与互检流程</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">支持向量机 / 朴素贝叶斯 / K 近邻</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>中文影评毕设：三种分类器对比选型</li><li>R-SVM 论文：R-SVM 特征筛选与检测评估</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">特征选择</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>R-SVM 论文：R-SVM 特征筛选</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">MATLAB</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>R-SVM 论文：使用 MATLAB 和 LIBSVM 比较分类器的检测误差与训练时间</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">网页/数据采集</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>YHS 项目：Discord 信号自动转发解析</li><li>金融新闻情绪项目：采集财经新闻标题</li><li>中文影评毕设：采集豆瓣影评</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">中文分词</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>中文影评毕设：jieba 分词、过滤停用词</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">Java / C</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>课程中使用过，materials 未见独立项目级证据</li></ul>
+      </div>
+    </div>
+    <div class="skill-pill" data-open="false">
+      <button type="button" class="skill-tag" data-action="toggle-skill">IELTS 6.0 / 大学英语四级</button>
+      <div class="skill-evidence detail-only">
+        <ul><li>语言能力自陈，不适用项目级证据机制</li></ul>
+      </div>
+    </div></div>
+</section>
+
+<section class="timeline-section">
+  <h2 class="section-label">时间线</h2>
+  <div class="timeline-list">
+    <div class="timeline-item reveal">
+      <h4 class="timeline-org">湖南财政经济学院</h4>
+      <p class="timeline-role">数据科学与大数据技术 · 理学学士</p>
+      <p class="timeline-note">重要课程：算法设计与分析、Python 金融大数据分析、数据可视化、数据库原理</p>
+    </div>
+    <div class="timeline-item reveal">
+      <h4 class="timeline-org">本科期间项目与科研</h4>
+      <p class="timeline-role">R-SVM 特征筛选论文（第二作者）· 财经大数据工程综合训练（Hadoop 团队项目）· 中文影评星级预测（毕业设计）</p>
+      
+    </div>
+    <div class="timeline-item reveal">
+      <h4 class="timeline-org">北师香港浸会大学（BNBU）</h4>
+      <p class="timeline-role">数据科学理学硕士（量化金融与风险管理专修）· 在读</p>
+      <p class="timeline-note">在修课程：金融衰生品、量化分析方法、数理金融学、概率论与随机过程、数据科学的 Python 语言</p>
+    </div>
+    <div class="timeline-item reveal">
+      <h4 class="timeline-org">硕士阶段项目</h4>
+      <p class="timeline-role">美股行业板块跟踪与轮动回测 · 金融新闻情绪与行业轮动 · 美股期权模拟交易系统（YHS，持续运营中）</p>
+      
+    </div></div>
+</section>
+
+<footer class="site-footer reveal">
+  <div class="footer-contact">
+    <span>xlee37502@gmail.com</span>
+    <span>github.com/licai666</span>
+  </div>
+  <p class="footer-ai-note">本页所有量化数字均来自 resume.yaml 与 equity.json 的真实回测/运行数据，构建脚本见仓库 build.py；改数据重跑脚本即可同步更新。</p>
+</footer>
+
+<div class="ai-fab" data-action="toggle-ai-panel">
+  <span class="dot"></span>问简历
+</div>
+<div class="ai-panel" id="ai-panel" hidden>
+  <div class="ai-panel-head">
+    <span>问简历</span>
+    <button type="button" class="ai-panel-close" data-action="close-ai-panel">×</button>
+  </div>
+  <div class="ai-panel-body">
+    <p class="ai-panel-placeholder">本节仅为入口壳，AI 问答尚未接线（见 BUILD-NOTES）</p>
+  </div>
+  <div class="ai-panel-input">
+    <input type="text" disabled placeholder="本节仅为入口壳，AI 问答尚未接线（见 BUILD-NOTES）">
+    <button type="button" disabled>发送</button>
+  </div>
+</div>
+
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script>
+
+(function(){
+  var body = document.body;
+  var globalToggle = document.querySelector('[data-action="global-toggle"]');
+  if (globalToggle) {
+    globalToggle.addEventListener('click', function(){
+      var expanded = body.getAttribute('data-mode') === 'expanded';
+      body.setAttribute('data-mode', expanded ? 'concise' : 'expanded');
+      globalToggle.querySelector('.mode-concise').classList.toggle('active', expanded);
+      globalToggle.querySelector('.mode-expanded').classList.toggle('active', !expanded);
+      document.querySelectorAll('.project-card').forEach(function(card){
+        card.setAttribute('data-expanded', expanded ? 'false' : 'true');
+      });
+    });
+  }
+
+  document.querySelectorAll('.btn-expand').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.closest('.project-card').setAttribute('data-expanded', 'true');
+    });
+  });
+  document.querySelectorAll('.btn-collapse').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      btn.closest('.project-card').setAttribute('data-expanded', 'false');
+    });
+  });
+
+  document.querySelectorAll('.skill-tag').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pill = btn.closest('.skill-pill');
+      var open = pill.getAttribute('data-open') === 'true';
+      pill.setAttribute('data-open', open ? 'false' : 'true');
+    });
+  });
+
+  var fab = document.querySelector('[data-action="toggle-ai-panel"]');
+  var panel = document.getElementById('ai-panel');
+  var closeBtn = document.querySelector('[data-action="close-ai-panel"]');
+  if (fab && panel) {
+    fab.addEventListener('click', function(){ panel.hidden = !panel.hidden; });
+  }
+  if (closeBtn && panel) {
+    closeBtn.addEventListener('click', function(){ panel.hidden = true; });
+  }
+
+  var dl = document.querySelector('[data-action="download-resume"]');
+  if (dl) {
+    dl.addEventListener('click', function(){
+      alert('PDF 生成留给后续节实现（见 BUILD-NOTES.md）。');
+    });
+  }
+
+  // 全站滚动浮现：每节只浮现一次（触发后 unobserve，不重复播放）
+  var revealEls = document.querySelectorAll('.reveal');
+  var reduceMotionRJ = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotionRJ || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('in-view'); });
+  } else {
+    var revealIO = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ revealIO.observe(el); });
+  }
+})();
+
+
+(function(){
+  var html = document.documentElement;
+  var narrow = window.matchMedia('(max-width:860px)').matches;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (narrow || reduced || !window.gsap || !window.ScrollTrigger) { return; }
+  html.classList.add('op-motion');
+  gsap.registerPlugin(ScrollTrigger);
+
+  function cubicBezierEase(x1,y1,x2,y2){
+    function bez(t,a,b){ var it=1-t; return 3*it*it*t*a + 3*it*t*t*b + t*t*t; }
+    return function(t){
+      var lo=0, hi=1, mt=t;
+      for (var i=0;i<20;i++){ var mid=(lo+hi)/2; var x=bez(mid,x1,x2); if (x<t) lo=mid; else hi=mid; mt=mid; }
+      return bez(mt,y1,y2);
+    };
+  }
+  var easeOutSpec = cubicBezierEase(.22,1,.36,1);
+
+  var track = document.getElementById('op-track');
+  var stage = document.getElementById('op-stage');
+  var head = document.getElementById('op-head');
+  var vign = document.getElementById('op-vignette');
+  var panel = document.getElementById('op-panel');
+  var cvs = document.getElementById('op-canvas');
+  var ctx = cvs.getContext('2d');
+  var N = 192;
+  var frames = new Array(N + 1);
+
+  function sizeCanvas(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cvs.width = cvs.clientWidth * dpr; cvs.height = cvs.clientHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function drawFrame(p){
+    var idx = Math.min(N, Math.max(1, Math.round(1 + p * (N - 1))));
+    var img = frames[idx];
+    if (!img || !img.complete || !img.naturalWidth){
+      for (var off = 1; off < N; off++){
+        var a = frames[idx - off], b = frames[idx + off];
+        if (a && a.complete && a.naturalWidth) { img = a; break; }
+        if (b && b.complete && b.naturalWidth) { img = b; break; }
+      }
+      if (!img || !img.complete || !img.naturalWidth) return;
+    }
+    var cw = cvs.clientWidth, ch = cvs.clientHeight;
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    var s = Math.max(cw / iw, ch / ih);
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.drawImage(img, (cw - iw * s) / 2, (ch - ih * s) / 2, iw * s, ih * s);
+  }
+  for (var fi = 1; fi <= N; fi++){
+    (function(i){
+      var im = new Image();
+      im.src = 'opener/frames/f' + String(i).padStart(3, '0') + '.webp';
+      frames[i] = im;
+    })(fi);
+  }
+  sizeCanvas();
+  window.addEventListener('resize', function(){ sizeCanvas(); drawFrame(tl.progress()); });
+
+  var lenis = window.Lenis ? new Lenis({ lerp: 0.07 }) : null;
+  if (lenis){
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  gsap.set(vign, { opacity: 1, '--op-fog-r': '10%' });
+
+  var tl = gsap.timeline({
+    scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
+    onUpdate: function(){ drawFrame(tl.progress()); }
+  });
+  tl.to(head, { opacity: 0, y: -28, ease: 'none', duration: 0.28 }, 0);
+  tl.to(vign, { '--op-fog-r': '58%', ease: 'none', duration: 0.65 }, 0);
+  tl.to(vign, { opacity: 0, ease: 'none', duration: 0.3 }, 0.65);
+  tl.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'none', duration: 0.22 }, 0.78);
+  var lineEl = panel.querySelector('.op-line');
+  if (lineEl){
+    var len = lineEl.getTotalLength ? lineEl.getTotalLength() : 1000;
+    lineEl.style.strokeDasharray = len;
+    lineEl.style.strokeDashoffset = len;
+    tl.to(lineEl, { strokeDashoffset: 0, ease: 'none', duration: 0.2 }, 0.80);
+  }
+  drawFrame(0);
+
+  var playing = false, playTween = null, stRef = tl.scrollTrigger;
+  function endPlay(){
+    if (playTween) playTween.kill();
+    playTween = null; playing = false;
+    if (stRef) stRef.enable();
+    if (lenis) lenis.start();
+  }
+  function play(){
+    if (playing){ endPlay(); return; }
+    var startP = tl.progress();
+    if (startP > 0.98) return;
+    playing = true;
+    if (stRef) stRef.disable(false);
+    if (lenis) lenis.stop();
+    var proxy = { p: startP };
+    playTween = gsap.to(proxy, {
+      p: 1, duration: 2.6 * (1 - startP), ease: easeOutSpec,
+      onUpdate: function(){
+        tl.progress(proxy.p);
+        var y = track.offsetTop + proxy.p * (track.offsetHeight - window.innerHeight);
+        window.scrollTo(0, y);
+      },
+      onComplete: endPlay, onInterrupt: endPlay
+    });
+  }
+  stage.addEventListener('click', function(){
+    if (!playing && tl.progress() > 0.9) return;
+    play();
+  });
+  window.addEventListener('wheel', function(){ if (playing) endPlay(); }, { passive: true });
+  window.addEventListener('touchstart', function(){ if (playing) endPlay(); }, { passive: true });
+  window.addEventListener('keydown', function(){ if (playing) endPlay(); });
+})();
+
+</script>
+</body>
+</html>
