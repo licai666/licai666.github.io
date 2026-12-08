@@ -41,7 +41,7 @@ nav.topbar-right{display:flex; align-items:center; gap:28px;}
 .lang-switch{display:flex; gap:16px; font-family:"JetBrains Mono",monospace; font-size:13px;}
 .lang-switch span{padding-bottom:3px; color:var(--benchmark); transition:color .25s cubic-bezier(.22,1,.36,1);}
 .lang-switch span.active{color:var(--ink); border-bottom:2px solid var(--accent); font-weight:600;}
-.lang-switch span.pending{cursor:not-allowed; opacity:.55;}
+.lang-switch span.pending{cursor:not-allowed; opacity:.55;} .lang-switch a{padding-bottom:3px; color:var(--benchmark); text-decoration:none; transition:color .25s cubic-bezier(.22,1,.36,1);} .lang-switch a:hover{color:var(--ink);}
 .btn-download{
   font-size:14px; font-weight:600; color:#fff; background:var(--accent);
   border:none; border-radius:var(--radius-pill); padding:10px 20px; cursor:pointer;
@@ -293,7 +293,7 @@ html.op-motion #op-panel{opacity:0;}
     <span class="role">求职意向：<b>量化开发 / 系统研发实习生</b></span>
   </div>
   <nav class="topbar-right">
-    <div class="lang-switch"><span class="active">简</span><span class="pending" title="待三语实译">EN</span><span class="pending" title="待三语实译">繁</span></div>
+    <div class="lang-switch"><span class="active">简</span><a href="en.html">EN</a><a href="zh-hant.html">繁</a></div>
     <button type="button" class="btn-download" data-action="download-resume" title="下载简历 PDF">下载简历</button>
   </nav>
 </header>
