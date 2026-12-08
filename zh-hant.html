@@ -58,6 +58,7 @@ main.hero{padding:88px 48px 40px; max-width:1120px; margin:0 auto;}
 }
 .select-toggle span{padding:6px 14px; border-radius:var(--radius-pill); color:var(--benchmark);}
 .select-toggle span.active{background:var(--band-deep); color:var(--ink); font-weight:600;}
+.projects-section .select-toggle{margin:0 0 18px;}
 
 h1.slogan{font-weight:600; font-size:clamp(32px,4.2vw,55px); line-height:1.3; margin:0 0 20px; max-width:720px;}
 h1.slogan em{font-style:normal; color:var(--accent);}
@@ -87,7 +88,6 @@ p.sub{font-size:18px; max-width:620px; margin:0 0 40px;}
 .project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
 .project-card{display:flex; flex-direction:column;}
 .project-card .btn-expand{margin-top:auto; align-self:flex-start;}
-.project-card[data-expanded="true"]{grid-column:1/-1;}
 .project-card{
   background:var(--band); border-radius:var(--radius-card); padding:28px;
   box-shadow:var(--shadow-1); display:flex; flex-direction:column; gap:12px;
@@ -312,11 +312,6 @@ html.op-motion #op-panel{opacity:0;}
 </header>
 
 <main class="hero">
-  <div class="select-toggle" data-action="global-toggle">
-    <span class="mode-concise active">關鍵結論</span>
-    <span class="mode-expanded">展開全部</span>
-  </div>
-
   <p class="sub">六個量化與數據項目，每條結論都能點開看到對應的具體數字與侷限——包括初版跑輸基準、後來改進的全過程。</p>
 
   <div class="figure-row">
@@ -349,22 +344,26 @@ html.op-motion #op-panel{opacity:0;}
 
 <section class="projects-section">
   <h2 class="section-label">項目經歷</h2>
+  <div class="select-toggle" data-action="global-toggle">
+    <span class="mode-concise active">關鍵結論</span>
+    <span class="mode-expanded">展開全部</span>
+  </div>
   <div class="project-grid">
     <article class="project-card reveal" id="project-yhs" data-expanded="false">
       <div class="card-head">
-        <span class="card-tag">模擬盤 · 持續維護中</span>
+        <span class="card-tag">模擬賬戶 · 持續維護中</span>
         <h3 class="card-title">1. 美股股票與期權量化交易系統</h3>
         <p class="card-subtitle">個人項目 · IBKR API</p>
       </div>
-      <ul class="summary-list"><li>主導需求定義、驗收與模擬盤運行，藉助 AI 搭建基於 IBKR API 與第三方行情的交易系統，覆蓋美股正股、個股期權與 SPX 指數期權，集成行情、信號、策略、委託與記賬模塊；結合 Gamma 敞口（GEX）、異常期權成交（Flow）、波動與新聞情緒篩選機會。</li></ul>
-      
-      <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/paper-desk" target="_blank" rel="noopener">github.com/licai666/paper-desk</a></p>
+      <ul class="summary-list"><li>主導需求定義、驗收與模擬賬戶運行，藉助 AI 搭建基於 IBKR API 與第三方行情的交易系統，覆蓋美股正股、個股期權與 SPX 指數期權，集成行情、信號、策略、委託與記賬模塊；結合 Gamma 敞口（GEX）、異常期權成交（Flow）、波動與新聞情緒篩選機會。</li></ul>
       
       
-          <ul class="detail-list detail-only"><li>價格快速波動時考慮單腿或方向性價差，盤面相對平穩時結合 GEX（Gamma 敞口）熱力圖評估鐵鷹或蝶式組合。</li><li>參考市場新聞和情緒，手動調整模擬策略的信號規則；用隔夜持倉測試事件風險——遇美國 CPI 等重要數據公佈，程序暫緩開倉；缺少財經日曆時，程序單獨標記數據缺失。</li><li>判斷環節選用常駐雲端的 Grok 與 Muse：美股交易時段對應北京時間深夜，雲端實例 24 小時在線，不受本地設備開關機影響。為二者設計對照任務——隱藏既有策略結論，讓模型獨立讀圖判斷；提供候選交易時，要求說明採納、否決或調整倉位的理由；最後由程序校驗合約報價與計劃時效。</li><li>公開了一個同架構的框架演示倉庫（示例策略＋合成數據，倉庫名 paper-desk）；真實策略、真實行情與券商連接不公開。</li><li>开发与复核分工：Claude Code、OpenAI Codex 与 DeepSeek 协作开发、调试与测试策略逻辑和订单执行模块，Kimi 独立离线复审，Grok 辅助盘后复盘；模拟成交与券商记录逐笔核对，信号回放复盘参数、限价与止盈设置。</li></ul>
+          <ul class="detail-list detail-only"><li>價格快速波動時考慮單腿或方向性價差，盤面相對平穩時結合 GEX（Gamma 敞口）熱力圖評估鐵鷹或蝶式組合。</li><li>參考市場新聞和情緒，手動調整模擬策略的信號規則；用隔夜持倉測試事件風險——遇美國 CPI 等重要數據公佈，程序暫緩開倉；缺少財經日曆時，程序單獨標記數據缺失。</li><li>判斷環節選用常駐雲端的 Grok 與 Muse：美股交易時段對應北京時間深夜，雲端實例 24 小時在線，不受本地設備開關機影響。為二者設計對照任務——隱藏既有策略結論，讓模型獨立讀圖判斷；提供候選交易時，要求說明採納、否決或調整倉位的理由；最後由程序校驗合約報價與計劃時效。</li><li>公開了一個同架構的框架演示倉庫（示例策略＋合成數據，倉庫名 paper-desk）；真實策略、真實行情與券商連接不公開。</li><li>開發與複核分工（所用 AI 工具）：Claude Code、OpenAI Codex 與 DeepSeek 協作開發、調試與測試策略邏輯和訂單執行模塊，Kimi 獨立離線複審，Grok 輔助盤後覆盤；模擬成交與券商記錄逐筆核對，信號回放覆盤參數、限價與止盈設置。</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
           </div>
+      <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/paper-desk" target="_blank" rel="noopener">github.com/licai666/paper-desk</a></p>
+      
       <button type="button" class="btn-expand" data-action="expand">展開全部細節 ▾</button>
     </article>
     <article class="project-card reveal" id="project-rotation" data-expanded="false">
@@ -375,13 +374,13 @@ html.op-motion #op-panel{opacity:0;}
       </div>
       <ul class="summary-list"><li>用 Python 和 SQLite 跟蹤 11 只美股行業 ETF，以 SPY 為基準增量維護復權日線（累計 36,366 行、零重複）；按 3 個月與 12 個月漲幅的平均值（雙動量）排名，每月末選出前三名等權持有，共 139 次調倉。</li><li>年化收益 14.29%（SPY 13.30%），最大回撤 -31.0%（SPY -33.7%），夏普比率 0.82（SPY 0.75），期末淨值 4.61（SPY 4.17）。</li></ul>
       <p class="caveat">⚠ 跑贏基準的月份佔比 48.91%，不足一半——靠的是贏時幅度與回撤控制；歷史回測為樣本內結果，不構成收益承諾。</p>
-      <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/us-sector-rotation" target="_blank" rel="noopener">github.com/licai666/us-sector-rotation</a></p>
-      
       
           <ul class="detail-list detail-only"><li>策略迭代：初版單一 6 個月動量年化 10.53%、跑輸 SPY（13.03%），歸因於單窗口對風格切換過敏；改為雙動量（3 個月與 12 個月漲幅平均）後年化 14.29%。回測引擎另用 Backtrader 獨立復刻互證（復刻初版規則，145 次月末選股完全一致），並逐日核對持倉、定位出調倉日收益歸屬的口徑差異。</li><li>按現金、持倉和費用獨立復算 Backtrader 每日淨值；編寫 4 項 Python 自動化測試，覆蓋重複入庫、數據源切換、復權價與日期邊界，並用 SQL 和 pandas 交叉驗證缺失或並列數據下的排名。</li><li>月勝率 64.23%，跑贏基準月份佔比 48.91%；回測區間 2015-07-01 – 2026-12-07。</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
           </div>
+      <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/us-sector-rotation" target="_blank" rel="noopener">github.com/licai666/us-sector-rotation</a></p>
+      
       <button type="button" class="btn-expand" data-action="expand">展開全部細節 ▾</button>
     </article>
     <article class="project-card reveal" id="project-news-sentiment" data-expanded="false">
@@ -392,8 +391,8 @@ html.op-motion #op-panel{opacity:0;}
       </div>
       <ul class="summary-list"><li>將本科文本分析經驗用於缺少人工情緒標籤的英文財經新聞：編寫採集程序，按 ETF 代碼過濾標題並去重，用金融詞典評分，在調倉日彙總各板塊當月的新聞傾向。</li><li>在當月有新聞的同一組板塊中比較兩種選法：8 個調倉月裡，加入新聞評分使 5 個月的動量前三名單發生變化；6 月末醫療取代工業，科技和能源保留。</li></ul>
       <p class="caveat">⚠ 樣本僅覆蓋 8 個調倉月，規模小，作為同一回測體系上的延伸實驗呈現，不作為穩定結論。</p>
-      <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/financial-news-sentiment" target="_blank" rel="noopener">github.com/licai666/financial-news-sentiment</a></p>
       
+      <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/financial-news-sentiment" target="_blank" rel="noopener">github.com/licai666/financial-news-sentiment</a></p>
       
       
     </article>
@@ -406,9 +405,13 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>用 Python 採集帶評分的豆瓣影評（約 89.8 萬條），以用戶給出的 1–5 星作為監督學習標籤；用 jieba 分詞、過濾停用詞，將評論轉換為詞頻特徵。</li><li>比較多項式樸素貝葉斯、支持向量機和 K 近鄰，選用畢設實驗中表現最好的樸素貝葉斯模型，準確率 91.32%，編寫接收新影評並返回預測星級的函數。</li></ul>
       
       
+          <ul class="detail-list detail-only"><li>驗證方式：三種分類器在同一數據集上做十折交叉驗證，多項式樸素貝葉斯準確率 91.32%、宏平均 F1 居首。</li><li>交付形式：完整畢業論文，並將模型封裝為預測函數，輸入任意中文影評即可輸出 1–5 星預測。</li></ul>
+          <div class="card-controls detail-only">
+            <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
+          </div>
       
       
-      
+      <button type="button" class="btn-expand" data-action="expand">展開全部細節 ▾</button>
     </article>
     <article class="project-card reveal" id="project-r-svm" data-expanded="false">
       <div class="card-head">
@@ -419,8 +422,8 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>共同開展基於 KDD99 入侵檢測數據的 R-SVM 特徵篩選與降維研究，使用 MATLAB 與 LIBSVM：10,000 樣本組中，論文實驗準確率 96.21%，訓練耗時 25 秒；對照的隨機森林與蟻群聚類預選方法耗時 47 秒和 36 秒。</li><li>《基於 R-SVM 算法的釣魚網頁檢測研究》。Journal of Physics: Conference Series，1757（2021），012058，EI Compendex 收錄。DOI：10.1088/1742-6596/1757/1/012058。</li></ul>
       
       
-      <p class="repo-link">論文鏈接：<a href="https://doi.org/10.1088/1742-6596/1757/1/012058" target="_blank" rel="noopener">doi.org/10.1088/1742-6596/1757/1/012058</a></p>
       
+      <p class="repo-link">論文鏈接：<a href="https://doi.org/10.1088/1742-6596/1757/1/012058" target="_blank" rel="noopener">doi.org/10.1088/1742-6596/1757/1/012058</a></p>
       
     </article>
     <article class="project-card reveal" id="project-hadoop" data-expanded="false">
@@ -432,12 +435,12 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>團隊使用三節點 Hadoop 集群，以 HDFS、MapReduce 存儲並彙總模擬交易，結合 Python、MySQL 完成數據採集入庫及查詢。</li><li>數據來自模擬交易的行情與成交記錄：先用 Python 採集、清洗成結構化數據，再存入集群與數據庫，供後續統計和查詢。</li></ul>
       
       
-      
-      
           <ul class="detail-list detail-only"><li>採集與入庫：用 Python 編寫採集腳本，將模擬交易的行情與成交記錄清洗整理，分別寫入 HDFS 與 MySQL。</li><li>分佈式彙總：編寫 MapReduce 程序，按股票代碼與日期彙總成交量、成交額等統計量，彙總結果回存 MySQL。</li><li>查詢與核對：用 SQL 進行條件查詢與多表關聯，核對彙總結果與原始記錄是否一致。</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
           </div>
+      
+      
       <button type="button" class="btn-expand" data-action="expand">展開全部細節 ▾</button>
     </article></div>
 </section>
@@ -563,9 +566,9 @@ html.op-motion #op-panel{opacity:0;}
 {k:["數據來源", "數據哪來", "數據從哪", "從哪", "哪來的", "行情來源", "數據源"], a:"輪動與數據庫用的是公開行情數據（2014-2026 復權日線）；交易系統的行情與期權鏈來自 IBKR 及第三方數據。"},
 {k:["backtrader", "復刻"], a:"回測引擎用 Backtrader 獨立復刻互證（復刻的是初版規則）：145 次調倉選股逐次一致，證明 pandas 版回測無誤；淨值差異來自調倉時點口徑。"},
 {k:["調倉", "選股", "規則", "動量", "窗口", "etf", "行業"], a:"現行規則是雙動量：把過去 63 個交易日與 252 個交易日漲幅取平均排名，每月末選前三名行業 ETF 等權持有，2015-2026 共調倉 139 次。初版是單一 126 日動量，已被雙動量取代。"},
-{k:["期權", "yhs", "交易系統", "系統", "模擬盤", "模擬交易", "greeks", "gamma", "波動率"], a:"該系統是美股股票與期權量化交易系統（模擬盤，非實盤）：通過 IBKR API 與第三方行情，覆蓋正股、個股期權與 SPX 指數期權；結合 Gamma 敞口（GEX）、異常期權成交（Flow）、波動與新聞情緒篩選單腿、價差、鐵鷹、蝶式等結構。"},
+{k:["期權", "yhs", "交易系統", "系統", "模擬盤", "模擬賬戶", "模擬交易", "greeks", "gamma", "波動率"], a:"該系統是美股股票與期權量化交易系統（模擬賬戶，非實盤）：通過 IBKR API 與第三方行情，覆蓋正股、個股期權與 SPX 指數期權；結合 Gamma 敞口（GEX）、異常期權成交（Flow）、波動與新聞情緒篩選單腿、價差、鐵鷹、蝶式等結構。"},
 {k:["ibkr", "盈透", "券商", "下單", "api"], a:"系統通過 IBKR API 接行情與模擬下單（模擬賬戶），期權鏈與指數行情來自第三方訂閱數據。"},
-{k:["最難", "成就感", "最滿意", "代表作", "代表性", "最有代表", "挑戰", "難點"], a:"最有代表性的是這個交易系統：把行情、信號、策略、委託、記賬、對賬串成一條完整的鏈路。它已在模擬盤真實運行，細節見頁面第一個項目。"},
+{k:["最難", "成就感", "最滿意", "代表作", "代表性", "最有代表", "挑戰", "難點"], a:"最有代表性的是這個交易系統：把行情、信號、策略、委託、記賬、對賬串成一條完整的鏈路。它已在模擬賬戶真實運行，細節見頁面第一個項目。"},
 {k:["情緒", "新聞", "輿情", "因子", "詞典", "打分"], a:"新聞情緒是輪動回測的延伸實驗：416 條真實財經新聞標題、詞典法評分；8 個調倉月裡 5 個月的選股名單因此變化。樣本僅 8 個月，只作管道演示。"},
 {k:["論文", "r-svm", "rsvm", "發表", "期刊"], a:"會議論文：Research on Phishing Website Detection Based on R-SVM Algorithm，JPCS 1757 (2021) 012058（EI 收錄）。題目是釣魚網頁檢測，實驗數據為 KDD99 數據集。"},
 {k:["畢設", "畢業設計", "影評", "豆瓣", "情感分析", "文本分類"], a:"本科畢設：豆瓣 89.8 萬條影評做 1-5 星分類，多項式樸素貝葉斯準確率 91.32%，為對比模型中最好。"},
@@ -766,7 +769,8 @@ html.op-motion #op-panel{opacity:0;}
       onComplete: endPlay, onInterrupt: endPlay
     });
   }
-  stage.addEventListener('click', function(){
+  track.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('a, button')) return;
     if (!playing && tl.progress() > 0.9) return;
     play();
   });

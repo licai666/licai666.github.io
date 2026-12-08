@@ -58,6 +58,7 @@ main.hero{padding:88px 48px 40px; max-width:1120px; margin:0 auto;}
 }
 .select-toggle span{padding:6px 14px; border-radius:var(--radius-pill); color:var(--benchmark);}
 .select-toggle span.active{background:var(--band-deep); color:var(--ink); font-weight:600;}
+.projects-section .select-toggle{margin:0 0 18px;}
 
 h1.slogan{font-weight:600; font-size:clamp(32px,4.2vw,55px); line-height:1.3; margin:0 0 20px; max-width:720px;}
 h1.slogan em{font-style:normal; color:var(--accent);}
@@ -87,7 +88,6 @@ p.sub{font-size:18px; max-width:620px; margin:0 0 40px;}
 .project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
 .project-card{display:flex; flex-direction:column;}
 .project-card .btn-expand{margin-top:auto; align-self:flex-start;}
-.project-card[data-expanded="true"]{grid-column:1/-1;}
 .project-card{
   background:var(--band); border-radius:var(--radius-card); padding:28px;
   box-shadow:var(--shadow-1); display:flex; flex-direction:column; gap:12px;
@@ -312,11 +312,6 @@ html.op-motion #op-panel{opacity:0;}
 </header>
 
 <main class="hero">
-  <div class="select-toggle" data-action="global-toggle">
-    <span class="mode-concise active">Key findings</span>
-    <span class="mode-expanded">Expand all</span>
-  </div>
-
   <p class="sub">Six quant and data projects. Every claim expands to its numbers and limitations — including the first version that lagged the benchmark and how it was improved.</p>
 
   <div class="figure-row">
@@ -349,22 +344,26 @@ html.op-motion #op-panel{opacity:0;}
 
 <section class="projects-section">
   <h2 class="section-label">Projects</h2>
+  <div class="select-toggle" data-action="global-toggle">
+    <span class="mode-concise active">Key findings</span>
+    <span class="mode-expanded">Expand all</span>
+  </div>
   <div class="project-grid">
     <article class="project-card reveal" id="project-yhs" data-expanded="false">
       <div class="card-head">
-        <span class="card-tag">Paper trading · Actively maintained</span>
+        <span class="card-tag">Paper account · Actively maintained</span>
         <h3 class="card-title">1. US Stock & Options Quantitative Trading System</h3>
         <p class="card-subtitle">Personal Project · IBKR API</p>
       </div>
-      <ul class="summary-list"><li>Led requirements, acceptance and paper-trading operations; built, with AI assistance, a trading system on the IBKR API and third-party market data covering US equities, single-stock options and SPX index options, integrating market data, signals, strategies, order routing and accounting; opportunities screened with gamma exposure (GEX), unusual options flow, volatility and news sentiment。</li></ul>
-      
-      <p class="repo-link">Repository:<a href="https://github.com/licai666/paper-desk" target="_blank" rel="noopener">github.com/licai666/paper-desk</a></p>
+      <ul class="summary-list"><li>Led requirements, acceptance and paper-account operations; built, with AI assistance, a trading system on the IBKR API and third-party market data covering US equities, single-stock options and SPX index options, integrating market data, signals, strategies, order routing and accounting; opportunities screened with gamma exposure (GEX), unusual options flow, volatility and news sentiment。</li></ul>
       
       
-          <ul class="detail-list detail-only"><li>When prices move fast, single legs or directional spreads; when the tape is calm, iron condors or butterflies assessed against the GEX (gamma exposure) heatmap.</li><li>Manually adjusted paper-strategy signal rules with reference to market news and sentiment; tested event risk with overnight positions — the program pauses new entries around major releases such as US CPI, and flags missing economic-calendar data explicitly.</li><li>Judgment is assigned to Grok and Muse, both resident in the cloud: US trading hours fall in the Beijing night, and cloud instances stay online around the clock regardless of whether local devices are on. The two are given matched comparison tasks — existing strategy conclusions are hidden, each model reads the charts and judges independently, and when a candidate trade is proposed it must state its reasons for accepting, rejecting or resizing it; the program then verifies contract quotes and plan validity.</li><li>A framework demo of the same architecture is public on GitHub (repo: paper-desk; sample strategies + synthetic data). The real strategies, live data feeds and broker connection are not public.</li><li>开发与复核分工：Claude Code、OpenAI Codex 与 DeepSeek 协作开发、调试与测试策略逻辑和订单执行模块，Kimi 独立离线复审，Grok 辅助盘后复盘；模拟成交与券商记录逐笔核对，信号回放复盘参数、限价与止盈设置。</li></ul>
+          <ul class="detail-list detail-only"><li>When prices move fast, single legs or directional spreads; when the tape is calm, iron condors or butterflies assessed against the GEX (gamma exposure) heatmap.</li><li>Manually adjusted paper-strategy signal rules with reference to market news and sentiment; tested event risk with overnight positions — the program pauses new entries around major releases such as US CPI, and flags missing economic-calendar data explicitly.</li><li>Judgment is assigned to Grok and Muse, both resident in the cloud: US trading hours fall in the Beijing night, and cloud instances stay online around the clock regardless of whether local devices are on. The two are given matched comparison tasks — existing strategy conclusions are hidden, each model reads the charts and judges independently, and when a candidate trade is proposed it must state its reasons for accepting, rejecting or resizing it; the program then verifies contract quotes and plan validity.</li><li>A framework demo of the same architecture is public on GitHub (repo: paper-desk; sample strategies + synthetic data). The real strategies, live data feeds and broker connection are not public.</li><li>Development and review (AI tools used): Claude Code, OpenAI Codex and DeepSeek jointly develop, debug and test the strategy logic and order-execution modules; Kimi reviews independently offline and Grok assists with post-market reviews; simulated fills are reconciled trade by trade against broker records, and signal replays review parameters, limit prices and take-profit settings.</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">Collapse ×</button>
           </div>
+      <p class="repo-link">Repository:<a href="https://github.com/licai666/paper-desk" target="_blank" rel="noopener">github.com/licai666/paper-desk</a></p>
+      
       <button type="button" class="btn-expand" data-action="expand">Expand all details ▾</button>
     </article>
     <article class="project-card reveal" id="project-rotation" data-expanded="false">
@@ -375,13 +374,13 @@ html.op-motion #op-panel{opacity:0;}
       </div>
       <ul class="summary-list"><li>Tracks 11 US sector ETFs against SPY in Python and SQLite, incrementally maintaining adjusted daily prices (36,366 rows, zero duplicates); ranks by dual momentum — the average of 3-month and 12-month returns — and holds the top three equally weighted, rebalanced monthly: 139 rebalances.</li><li>Annualized return 14.29% (SPY 13.30%), max drawdown -31.0% (SPY -33.7%), Sharpe 0.82 (SPY 0.75), final NAV 4.61 (SPY 4.17).</li></ul>
       <p class="caveat">⚠ Months beating the benchmark: 48.91%, under half — the edge comes from win magnitude and drawdown control. Historical backtest (in-sample); not a promise of returns.</p>
-      <p class="repo-link">Repository:<a href="https://github.com/licai666/us-sector-rotation" target="_blank" rel="noopener">github.com/licai666/us-sector-rotation</a></p>
-      
       
           <ul class="detail-list detail-only"><li>Strategy iteration: the first version used a single 6-month momentum window — 10.53% annualized, behind SPY (13.03%) — because a single window is oversensitive to regime shifts; switching to dual momentum (average of 3-month and 12-month returns) lifted it to 14.29%. The backtest engine was independently replicated in Backtrader (replicating the original rules; all 145 month-end selections matched), and daily position checks located a return-attribution difference on rebalance dates.</li><li>Independently recomputed Backtrader's daily NAV from cash, positions and fees; wrote 4 Python automated tests covering duplicate ingestion, data-source failover, adjusted prices and date boundaries; cross-validated rankings under missing or tied data with SQL and pandas.</li><li>Monthly win rate 64.23%; months beating the benchmark 48.91%; backtest window 2015-07-01 – 2026-12-07.</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">Collapse ×</button>
           </div>
+      <p class="repo-link">Repository:<a href="https://github.com/licai666/us-sector-rotation" target="_blank" rel="noopener">github.com/licai666/us-sector-rotation</a></p>
+      
       <button type="button" class="btn-expand" data-action="expand">Expand all details ▾</button>
     </article>
     <article class="project-card reveal" id="project-news-sentiment" data-expanded="false">
@@ -392,8 +391,8 @@ html.op-motion #op-panel{opacity:0;}
       </div>
       <ul class="summary-list"><li>Applied undergraduate text-analysis experience to English financial news without human sentiment labels: wrote the collector, filtered headlines by ETF ticker and deduplicated them, scored them with a financial lexicon, and aggregated each sector's monthly news tilt on rebalance dates.</li><li>Compared both selection methods on the same sector pool in months with news: adding news scores changed the momentum top-three in 5 of 8 rebalance months; at June month-end, healthcare replaced industrials while technology and energy stayed.</li></ul>
       <p class="caveat">⚠ The sample covers only 8 rebalance months — small. Presented as an extension experiment on the same backtest system, not as a firm conclusion.</p>
-      <p class="repo-link">Repository:<a href="https://github.com/licai666/financial-news-sentiment" target="_blank" rel="noopener">github.com/licai666/financial-news-sentiment</a></p>
       
+      <p class="repo-link">Repository:<a href="https://github.com/licai666/financial-news-sentiment" target="_blank" rel="noopener">github.com/licai666/financial-news-sentiment</a></p>
       
       
     </article>
@@ -406,9 +405,13 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>Collected rated Douban movie reviews in Python (about 898,000), using user-given 1–5 stars as supervised labels; segmented text with jieba, filtered stop words, and converted reviews into word-frequency features.</li><li>Compared multinomial Naive Bayes, SVM and k-NN; chose the best-performing Naive Bayes model at 91.32% accuracy, and wrapped it in a function that takes a new review and returns a predicted star rating.</li></ul>
       
       
+          <ul class="detail-list detail-only"><li>Validation: the three classifiers were compared with ten-fold cross-validation on the same dataset; multinomial Naive Bayes reached 91.32% accuracy with the best macro-F1.</li><li>Deliverable: a full undergraduate thesis, with the model wrapped as a prediction function that takes any Chinese review and returns a 1-5 star prediction.</li></ul>
+          <div class="card-controls detail-only">
+            <button type="button" class="btn-collapse" data-action="collapse">Collapse ×</button>
+          </div>
       
       
-      
+      <button type="button" class="btn-expand" data-action="expand">Expand all details ▾</button>
     </article>
     <article class="project-card reveal" id="project-r-svm" data-expanded="false">
       <div class="card-head">
@@ -419,8 +422,8 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>Co-authored a study of R-SVM feature selection and dimensionality reduction on KDD99 intrusion data, using MATLAB and LIBSVM: on the 10,000-sample set, the paper's experiments reached 96.21% accuracy with 25 s training time, versus 47 s and 36 s for the random-forest and ant-clustering preselection baselines.</li><li>Research on Phishing Website Detection Based on R-SVM Algorithm. Journal of Physics: Conference Series, 1757 (2021), 012058, EI Compendex indexed. DOI: 10.1088/1742-6596/1757/1/012058.</li></ul>
       
       
-      <p class="repo-link">Paper link:<a href="https://doi.org/10.1088/1742-6596/1757/1/012058" target="_blank" rel="noopener">doi.org/10.1088/1742-6596/1757/1/012058</a></p>
       
+      <p class="repo-link">Paper link:<a href="https://doi.org/10.1088/1742-6596/1757/1/012058" target="_blank" rel="noopener">doi.org/10.1088/1742-6596/1757/1/012058</a></p>
       
     </article>
     <article class="project-card reveal" id="project-hadoop" data-expanded="false">
@@ -432,12 +435,12 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>The team used a three-node Hadoop cluster, storing and aggregating simulated trading data with HDFS and MapReduce, and used Python and MySQL for data collection, loading and querying.</li><li>The data came from simulated-trading market and trade records: Python collected and cleaned them into structured data, stored in the cluster and the database for later statistics and queries.</li></ul>
       
       
-      
-      
           <ul class="detail-list detail-only"><li>Collection and loading: Python scripts collected simulated-trading market and trade records, cleaned and structured them, and wrote them into HDFS and MySQL.</li><li>Distributed aggregation: MapReduce programs aggregated volume and turnover by ticker and date, with the results written back to MySQL.</li><li>Queries and checks: SQL conditional queries and multi-table joins verified the aggregates against the raw records.</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">Collapse ×</button>
           </div>
+      
+      
       <button type="button" class="btn-expand" data-action="expand">Expand all details ▾</button>
     </article></div>
 </section>
@@ -563,7 +566,7 @@ html.op-motion #op-panel{opacity:0;}
 {k:["data source", "where does the data", "where is the data from", "market data source"], a:"The rotation and database projects use public market data (adjusted daily bars, 2014-2026); the trading system's market and options-chain data come from IBKR and third-party feeds."},
 {k:["backtrader", "replicate", "replication", "verify the backtest"], a:"The backtest engine was independently replicated in Backtrader (replicating the original rules): all 145 rebalance selections matched one by one, confirming the pandas backtest; NAV differences come from rebalance-timing conventions."},
 {k:["rebalance", "rules", "momentum", "window", "etf", "sector", "how does he select", "selection rule"], a:"Current rule — dual momentum: rank sectors by the average of their past 63-trading-day and 252-trading-day returns, hold the top three sector ETFs equally weighted at each month-end; 139 rebalances from 2015-2026. The original single 126-day momentum rule has been replaced."},
-{k:["options", "yhs", "trading system", "paper trading", "greeks", "gamma", "volatility"], a:"The system is a US stock and options quantitative trading system (paper trading, not live): through the IBKR API and third-party market data it covers equities, single-stock options and SPX index options, screening single-leg, spread, iron-condor and butterfly structures with gamma exposure (GEX), unusual options flow, volatility and news sentiment."},
+{k:["options", "yhs", "trading system", "paper trading", "greeks", "gamma", "volatility"], a:"The system is a US stock and options quantitative trading system (paper account, not live): through the IBKR API and third-party market data it covers equities, single-stock options and SPX index options, screening single-leg, spread, iron-condor and butterfly structures with gamma exposure (GEX), unusual options flow, volatility and news sentiment."},
 {k:["ibkr", "broker", "order", "api"], a:"The system connects through the IBKR API for market data and paper order routing (paper account); options-chain and index data come from third-party subscriptions."},
 {k:["hardest", "best work", "representative", "achievement", "challenge", "proud", "highlight project"], a:"The most representative is this trading system: it links market data, signals, strategies, order routing, accounting and reconciliation into one complete chain. It has genuinely run on a paper account; see the first project on the page for details."},
 {k:["sentiment", "news", "factor", "lexicon", "score"], a:"News sentiment is an extension experiment on the rotation backtest: 416 real financial headlines scored with a lexicon method; it changed the selection list in 5 of 8 rebalance months. The sample is only 8 months — a pipeline demonstration."},
@@ -766,7 +769,8 @@ html.op-motion #op-panel{opacity:0;}
       onComplete: endPlay, onInterrupt: endPlay
     });
   }
-  stage.addEventListener('click', function(){
+  track.addEventListener('click', function(e){
+    if (e.target.closest && e.target.closest('a, button')) return;
     if (!playing && tl.progress() > 0.9) return;
     play();
   });
