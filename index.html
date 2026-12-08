@@ -227,6 +227,7 @@ footer.site-footer{
   background:radial-gradient(circle at 50% 42%, rgba(35,33,28,0) var(--op-fog-r), rgba(35,33,28,.62) 100%);
 }
 #op-head{position:absolute;top:18%;left:0;right:0;text-align:center;color:#fff;padding:0 20px;z-index:2;}
+#op-head::before{content:"";position:absolute;inset:-70px -10px;z-index:-1;background:radial-gradient(ellipse 62% 78% at 50% 46%,rgba(24,21,14,.42),rgba(24,21,14,0) 70%);}
 #op-head .op-eb{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;text-shadow:0 1px 10px rgba(35,33,28,.5);margin-bottom:18px;}
 #op-head .op-h1{font-family:"Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(28px,4.2vw,52px);color:#fff;text-shadow:0 2px 24px rgba(35,33,28,.85),0 0 3px rgba(35,33,28,.7);margin:0;}
 #op-head .op-h1 em{font-style:normal;color:var(--accent);}
@@ -246,7 +247,7 @@ footer.site-footer{
 #op-panel .op-fig .b{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--body);display:block;margin-top:2px;}
 #op-panel .op-fig .l{font-size:12px;color:var(--benchmark);margin-top:6px;display:block;line-height:1.4;}
 
-html.op-motion #op-track{height:150vh;}
+html.op-motion #op-track{height:135vh;}
 html.op-motion #op-stage{position:sticky;top:0;cursor:pointer;}
 html.op-motion #op-poster{display:none;}
 html.op-motion #op-canvas{display:block;}
@@ -745,13 +746,13 @@ html.op-motion #op-panel{opacity:0;}
   tl.to(head, { opacity: 0, y: -28, ease: 'none', duration: 0.14 }, 0.10);
   tl.to(vign, { '--op-fog-r': '58%', ease: 'none', duration: 0.5 }, 0);
   tl.to(vign, { opacity: 0, ease: 'none', duration: 0.25 }, 0.5);
-  tl.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'none', duration: 0.25 }, 0.55);
+  tl.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'none', duration: 0.25 }, 0.45);
   var lineEl = panel.querySelector('.op-line');
   if (lineEl){
     var len = lineEl.getTotalLength ? lineEl.getTotalLength() : 1000;
     lineEl.style.strokeDasharray = len;
     lineEl.style.strokeDashoffset = len;
-    tl.to(lineEl, { strokeDashoffset: 0, ease: 'none', duration: 0.2 }, 0.60);
+    tl.to(lineEl, { strokeDashoffset: 0, ease: 'none', duration: 0.2 }, 0.50);
   }
   drawFrame(0);
 
