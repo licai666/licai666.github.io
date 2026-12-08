@@ -343,7 +343,7 @@ html.op-motion #op-panel{opacity:0;}
     <article class="project-card reveal" id="project-yhs" data-expanded="false">
       <div class="card-head">
         <span class="card-tag">Paper Trading</span>
-        <h3 class="card-title">1. US Stock & Options Quantitative Trading System (YHS)</h3>
+        <h3 class="card-title">1. US Stock & Options Quantitative Trading System</h3>
         <p class="card-subtitle">Personal Project · IBKR API</p>
       </div>
       <ul class="summary-list"><li>Led requirements, acceptance and paper-trading operations; built, with AI assistance, a trading system on the IBKR API and third-party market data covering US equities, single-stock options and SPX index options, integrating market data, signals, strategies, order routing and accounting; opportunities screened with gamma exposure (GEX), unusual options flow, volatility and news sentiment。</li></ul>
@@ -448,7 +448,7 @@ html.op-motion #op-panel{opacity:0;}
     </div>
     <div class="timeline-item reveal">
       <h4 class="timeline-org">Master's-stage projects</h4>
-      <p class="timeline-role">US Stock & Options Quantitative Trading System (YHS) · US Sector Tracking & Rotation Backtest · Financial News Sentiment & Sector Rotation</p>
+      <p class="timeline-role">US Stock & Options Quantitative Trading System · US Sector Tracking & Rotation Backtest · Financial News Sentiment & Sector Rotation</p>
       
     </div></div>
 </section>
@@ -539,12 +539,12 @@ html.op-motion #op-panel{opacity:0;}
 {k:["sharpe"], a:"Sharpe ratio 0.82 for the dual-momentum strategy, vs 0.75 for SPY."},
 {k:["underperform", "underperformed", "weakness", "shortcoming", "limitation", "why lose", "lose to"], a:"The first version (single 6-month momentum) did underperform: 10.53% annualized vs SPY 13.03%. After diagnosing why, he switched to dual momentum (average of 3-month and 12-month returns): the new version returns 14.29% annualized, beating SPY 13.30%, with a shallower drawdown. The old result is kept on record; the iteration is documented in the project notes."},
 {k:["database", "rows", "how many rows", "sqlite", "data size", "records"], a:"The sector database manages adjusted daily prices for 11 sector ETFs and SPY in SQLite: 36,366 rows, zero duplicates, with SQL and pandas rankings cross-validated."},
-{k:["data source", "where does the data", "where is the data from", "market data source"], a:"The rotation and database projects use public market data (adjusted daily bars, 2014-2026); YHS market and options-chain data come from IBKR and third-party feeds."},
+{k:["data source", "where does the data", "where is the data from", "market data source"], a:"The rotation and database projects use public market data (adjusted daily bars, 2014-2026); the trading system's market and options-chain data come from IBKR and third-party feeds."},
 {k:["backtrader", "replicate", "replication", "verify the backtest"], a:"The backtest engine was independently replicated in Backtrader (replicating the original rules): all 145 rebalance selections matched one by one, confirming the pandas backtest; NAV differences come from rebalance-timing conventions."},
 {k:["rebalance", "rules", "momentum", "window", "etf", "sector", "how does he select", "selection rule"], a:"Current rule — dual momentum: rank sectors by the average of their past 63-trading-day and 252-trading-day returns, hold the top three sector ETFs equally weighted at each month-end; 139 rebalances from 2015-2026. The original single 126-day momentum rule has been replaced."},
-{k:["options", "yhs", "trading system", "paper trading", "greeks", "gamma", "volatility"], a:"YHS is a US stock and options quantitative trading system (paper trading, not live): through the IBKR API and third-party market data it covers equities, single-stock options and SPX index options, screening single-leg, spread, iron-condor and butterfly structures with gamma exposure (GEX), unusual options flow, volatility and news sentiment."},
-{k:["ibkr", "broker", "order", "api"], a:"YHS connects through the IBKR API for market data and paper order routing (paper account); options-chain and index data come from third-party subscriptions."},
-{k:["hardest", "best work", "representative", "achievement", "challenge", "proud", "highlight project"], a:"The most representative is YHS: it links market data, signals, strategies, order routing, accounting and reconciliation into one complete chain. It has genuinely run on a paper account; see the first project on the page for details."},
+{k:["options", "yhs", "trading system", "paper trading", "greeks", "gamma", "volatility"], a:"The system is a US stock and options quantitative trading system (paper trading, not live): through the IBKR API and third-party market data it covers equities, single-stock options and SPX index options, screening single-leg, spread, iron-condor and butterfly structures with gamma exposure (GEX), unusual options flow, volatility and news sentiment."},
+{k:["ibkr", "broker", "order", "api"], a:"The system connects through the IBKR API for market data and paper order routing (paper account); options-chain and index data come from third-party subscriptions."},
+{k:["hardest", "best work", "representative", "achievement", "challenge", "proud", "highlight project"], a:"The most representative is this trading system: it links market data, signals, strategies, order routing, accounting and reconciliation into one complete chain. It has genuinely run on a paper account; see the first project on the page for details."},
 {k:["sentiment", "news", "factor", "lexicon", "score"], a:"News sentiment is an extension experiment on the rotation backtest: 416 real financial headlines scored with a lexicon method; it changed the selection list in 5 of 8 rebalance months. The sample is only 8 months — a pipeline demonstration."},
 {k:["paper", "r-svm", "rsvm", "publication", "journal", "published"], a:"Conference paper: Research on Phishing Website Detection Based on R-SVM Algorithm, JPCS 1757 (2021) 012058 (EI indexed). The title is about phishing-website detection; the experiments use the KDD99 dataset."},
 {k:["thesis", "movie", "review", "douban", "text classification"], a:"Undergraduate thesis: 1-5 star classification on 898,000 Douban movie reviews; multinomial Naive Bayes reached 91.32% accuracy, the best of the compared models."},
