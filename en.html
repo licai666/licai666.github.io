@@ -168,6 +168,8 @@ footer.site-footer{
 .ai-fab:hover{transform:translateY(-4px); box-shadow:0 8px 22px rgba(35,33,28,.26);}
 .ai-fab:active{transform:scale(.97);}
 .ai-fab .dot{width:6px; height:6px; border-radius:50%; background:#E7D9B8;}
+#to-top{position:fixed; left:24px; bottom:24px; width:42px; height:42px; border-radius:50%; background:var(--ink); color:var(--paper); border:none; font-size:18px; cursor:pointer; box-shadow:0 4px 16px rgba(35,33,28,.18); opacity:0; pointer-events:none; transition:opacity .3s; z-index:30;}
+#to-top.show{opacity:1; pointer-events:auto;}
 [hidden]{display:none!important}
 .ai-panel{
   position:fixed; right:28px; bottom:92px; width:320px; max-height:420px;
@@ -432,7 +434,7 @@ html.op-motion #op-panel{opacity:0;}
     <div class="timeline-item reveal">
       <h4 class="timeline-org">Hunan University of Finance and Economics</h4>
       <p class="timeline-role">Data Science and Big Data Technology · Bachelor of Engineering</p>
-      <p class="timeline-note">重要课程：Algorithms Design and Analysis, Python for Financial Big Data Analytics, Python Programming, Discrete Mathematics, Database Principles, Data Analysis and Mining</p>
+      <p class="timeline-note">Key courses: Algorithms Design and Analysis, Python for Financial Big Data Analytics, Python Programming, Data Structures, Database Principles, Data Analysis and Mining, Artificial Intelligence, Discrete Mathematics, Linear Algebra, Probability and Mathematical Statistics, Econometrics</p>
     </div>
     <div class="timeline-item reveal">
       <h4 class="timeline-org">Undergraduate projects & research</h4>
@@ -442,11 +444,11 @@ html.op-motion #op-panel{opacity:0;}
     <div class="timeline-item reveal">
       <h4 class="timeline-org">Beijing Normal University – Hong Kong Baptist University (BNBU)</h4>
       <p class="timeline-role">MSc in Data Science (Quantitative Finance & Risk Management) · In progress</p>
-      <p class="timeline-note">Current courses: Derivatives, Quantitative Analysis Methods, Mathematical Finance, Probability & Stochastic Processes, Python for Data Science</p>
+      <p class="timeline-note">Current courses: Derivatives, Quantitative Analysis Methods, Mathematical Finance, Probability Theory and Stochastic Processes, Python for Data Science; the programme also includes Computational Finance, Financial Risk Management, Algorithmic Trading, Time Series Analysis, and Python Programming in Finance</p>
     </div>
     <div class="timeline-item reveal">
       <h4 class="timeline-org">Master's-stage projects</h4>
-      <p class="timeline-role">US Sector Tracking & Rotation Backtest · Financial News Sentiment & Sector Rotation</p>
+      <p class="timeline-role">US Stock & Options Quantitative Trading System (YHS) · US Sector Tracking & Rotation Backtest · Financial News Sentiment & Sector Rotation</p>
       
     </div></div>
 </section>
@@ -460,6 +462,7 @@ html.op-motion #op-panel{opacity:0;}
   <p class="footer-meta">Updated December 2026 · <a href="#">Back to top</a></p>
 </footer>
 
+<button id="to-top" type="button" aria-label="Back to top">↑</button>
 <div class="ai-fab" data-action="toggle-ai-panel">
   <span class="dot"></span>Ask the Résumé
 </div>
@@ -769,6 +772,9 @@ document.querySelectorAll('.skill-chip').forEach(function(chip){
   });
   chip.addEventListener('mouseleave', function(){ chip.classList.remove('nohover'); });
 });
+var toTop = document.getElementById('to-top');
+window.addEventListener('scroll', function(){ toTop.classList.toggle('show', window.scrollY > 600); });
+toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
 document.addEventListener('click', function(){
   document.querySelectorAll('.skill-chip.open').forEach(function(c){ c.classList.remove('open'); });
 });

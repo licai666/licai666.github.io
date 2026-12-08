@@ -168,6 +168,8 @@ footer.site-footer{
 .ai-fab:hover{transform:translateY(-4px); box-shadow:0 8px 22px rgba(35,33,28,.26);}
 .ai-fab:active{transform:scale(.97);}
 .ai-fab .dot{width:6px; height:6px; border-radius:50%; background:#E7D9B8;}
+#to-top{position:fixed; left:24px; bottom:24px; width:42px; height:42px; border-radius:50%; background:var(--ink); color:var(--paper); border:none; font-size:18px; cursor:pointer; box-shadow:0 4px 16px rgba(35,33,28,.18); opacity:0; pointer-events:none; transition:opacity .3s; z-index:30;}
+#to-top.show{opacity:1; pointer-events:auto;}
 [hidden]{display:none!important}
 .ai-panel{
   position:fixed; right:28px; bottom:92px; width:320px; max-height:420px;
@@ -432,7 +434,7 @@ html.op-motion #op-panel{opacity:0;}
     <div class="timeline-item reveal">
       <h4 class="timeline-org">湖南財政經濟學院</h4>
       <p class="timeline-role">數據科學與大數據技術 · 工學學士</p>
-      <p class="timeline-note">重要课程：算法設計與分析、Python 金融大數據分析、Python 語言程序設計、離散數學、數據庫原理、數據分析與挖掘</p>
+      <p class="timeline-note">重要課程：算法設計與分析、Python 金融大數據分析、Python 語言程序設計、數據結構、數據庫原理、數據分析與挖掘、人工智能、離散數學、線性代數、概率論與數理統計、計量經濟學</p>
     </div>
     <div class="timeline-item reveal">
       <h4 class="timeline-org">本科期間項目與科研</h4>
@@ -442,11 +444,11 @@ html.op-motion #op-panel{opacity:0;}
     <div class="timeline-item reveal">
       <h4 class="timeline-org">北師香港浸會大學（BNBU）</h4>
       <p class="timeline-role">數據科學理學碩士（量化金融與風險管理專修）· 在讀</p>
-      <p class="timeline-note">在修課程：金融衍生品、量化分析方法、數理金融學、概率論與隨機過程、數據科學的 Python 語言</p>
+      <p class="timeline-note">在修課程：金融衍生品、量化分析方法、數理金融學、概率論與隨機過程、數據科學的 Python 語言；培養方案另含計算金融學、金融風險管理、算法交易、時間序列分析、Python 編程在金融中的應用</p>
     </div>
     <div class="timeline-item reveal">
       <h4 class="timeline-org">碩士階段項目</h4>
-      <p class="timeline-role">美股行業板塊跟蹤與輪動回測 · 金融新聞情緒與行業輪動</p>
+      <p class="timeline-role">美股股票與期權量化交易系統（YHS） · 美股行業板塊跟蹤與輪動回測 · 金融新聞情緒與行業輪動</p>
       
     </div></div>
 </section>
@@ -460,6 +462,7 @@ html.op-motion #op-panel{opacity:0;}
   <p class="footer-meta">更新於 2026 年 12 月 · <a href="#">返回頂部</a></p>
 </footer>
 
+<button id="to-top" type="button" aria-label="返回頂部">↑</button>
 <div class="ai-fab" data-action="toggle-ai-panel">
   <span class="dot"></span>問簡歷
 </div>
@@ -769,6 +772,9 @@ document.querySelectorAll('.skill-chip').forEach(function(chip){
   });
   chip.addEventListener('mouseleave', function(){ chip.classList.remove('nohover'); });
 });
+var toTop = document.getElementById('to-top');
+window.addEventListener('scroll', function(){ toTop.classList.toggle('show', window.scrollY > 600); });
+toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
 document.addEventListener('click', function(){
   document.querySelectorAll('.skill-chip.open').forEach(function(c){ c.classList.remove('open'); });
 });
