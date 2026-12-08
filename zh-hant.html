@@ -246,7 +246,7 @@ footer.site-footer{
 #op-panel .op-fig .b{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--body);display:block;margin-top:2px;}
 #op-panel .op-fig .l{font-size:12px;color:var(--benchmark);margin-top:6px;display:block;line-height:1.4;}
 
-html.op-motion #op-track{height:220vh;}
+html.op-motion #op-track{height:150vh;}
 html.op-motion #op-stage{position:sticky;top:0;cursor:pointer;}
 html.op-motion #op-poster{display:none;}
 html.op-motion #op-canvas{display:block;}
@@ -742,7 +742,7 @@ html.op-motion #op-panel{opacity:0;}
     scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
     onUpdate: function(){ drawFrame(tl.progress()); }
   });
-  tl.to(head, { opacity: 0, y: -28, ease: 'none', duration: 0.22 }, 0);
+  tl.to(head, { opacity: 0, y: -28, ease: 'none', duration: 0.14 }, 0.10);
   tl.to(vign, { '--op-fog-r': '58%', ease: 'none', duration: 0.5 }, 0);
   tl.to(vign, { opacity: 0, ease: 'none', duration: 0.25 }, 0.5);
   tl.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'none', duration: 0.25 }, 0.55);
