@@ -84,7 +84,10 @@ p.sub{font-size:18px; max-width:620px; margin:0 0 40px;}
 .projects-section, .skills-section, .timeline-section{
   max-width:1120px; margin:0 auto; padding:40px 48px;
 }
-.project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px; align-items:start;}
+.project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+.project-card{display:flex; flex-direction:column;}
+.project-card .btn-expand{margin-top:auto; align-self:flex-start;}
+.project-card[data-expanded="true"]{grid-column:1/-1;}
 .project-card{
   background:var(--band); border-radius:var(--radius-card); padding:28px;
   box-shadow:var(--shadow-1); display:flex; flex-direction:column; gap:12px;
@@ -136,6 +139,13 @@ body[data-mode="expanded"] .project-card .btn-expand{display:none;}
 .skill-ev p{margin:0 0 6px; font-size:12.5px; line-height:1.6; color:var(--body);}
 .skill-ev p:last-child{margin-bottom:0;}
 .skill-close{position:absolute; top:4px; right:6px; border:none; background:none; font-size:16px; line-height:1; color:var(--benchmark); cursor:pointer; padding:4px;}
+#skills-all-btn{margin:0 0 16px; padding:7px 16px; border:1px solid rgba(35,33,28,.25); background:none; border-radius:999px; font-size:13px; color:var(--body); cursor:pointer;}
+#skills-all-btn:hover{border-color:var(--accent); color:var(--accent);}
+.skills-section.skills-all .skill-ev{display:block; position:static; width:auto; max-width:300px; box-shadow:none; margin-top:8px;}
+.skills-section.skills-all .skill-close{display:none;}
+.skills-section.skills-all .skill-chip{vertical-align:top;}
+.skills-section > .skill-flow{display:grid; grid-template-columns:1fr 1fr; gap:6px 36px; align-items:start;}
+@media (max-width:760px){.skills-section > .skill-flow{grid-template-columns:1fr;}}
 .skill-chip.open .skill-ev{display:block;}
 @media (hover:hover){
   .skill-chip:hover .skill-ev{display:block;}
@@ -350,6 +360,7 @@ html.op-motion #op-panel{opacity:0;}
       
       <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/paper-desk" target="_blank" rel="noopener">github.com/licai666/paper-desk</a></p>
       
+      
           <ul class="detail-list detail-only"><li>價格快速波動時考慮單腿或方向性價差，盤面相對平穩時結合 GEX（Gamma 敞口）熱力圖評估鐵鷹或蝶式組合。</li><li>參考市場新聞和情緒，手動調整模擬策略的信號規則；用隔夜持倉測試事件風險——遇美國 CPI 等重要數據公佈，程序暫緩開倉；缺少財經日曆時，程序單獨標記數據缺失。</li><li>判斷環節選用常駐雲端的 Grok 與 Muse：美股交易時段對應北京時間深夜，雲端實例 24 小時在線，不受本地設備開關機影響。為二者設計對照任務——隱藏既有策略結論，讓模型獨立讀圖判斷；提供候選交易時，要求說明採納、否決或調整倉位的理由；最後由程序校驗合約報價與計劃時效。</li><li>公開了一個同架構的框架演示倉庫（示例策略＋合成數據，倉庫名 paper-desk）；真實策略、真實行情與券商連接不公開。</li><li>开发与复核分工：Claude Code、OpenAI Codex 与 DeepSeek 协作开发、调试与测试策略逻辑和订单执行模块，Kimi 独立离线复审，Grok 辅助盘后复盘；模拟成交与券商记录逐笔核对，信号回放复盘参数、限价与止盈设置。</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
@@ -365,6 +376,7 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>用 Python 和 SQLite 跟蹤 11 只美股行業 ETF，以 SPY 為基準增量維護復權日線（累計 36,366 行、零重複）；按 3 個月與 12 個月漲幅的平均值（雙動量）排名，每月末選出前三名等權持有，共 139 次調倉。</li><li>年化收益 14.29%（SPY 13.30%），最大回撤 -31.0%（SPY -33.7%），夏普比率 0.82（SPY 0.75），期末淨值 4.61（SPY 4.17）。</li></ul>
       <p class="caveat">⚠ 跑贏基準的月份佔比 48.91%，不足一半——靠的是贏時幅度與回撤控制；歷史回測為樣本內結果，不構成收益承諾。</p>
       <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/us-sector-rotation" target="_blank" rel="noopener">github.com/licai666/us-sector-rotation</a></p>
+      
       
           <ul class="detail-list detail-only"><li>策略迭代：初版單一 6 個月動量年化 10.53%、跑輸 SPY（13.03%），歸因於單窗口對風格切換過敏；改為雙動量（3 個月與 12 個月漲幅平均）後年化 14.29%。回測引擎另用 Backtrader 獨立復刻互證（復刻初版規則，145 次月末選股完全一致），並逐日核對持倉、定位出調倉日收益歸屬的口徑差異。</li><li>按現金、持倉和費用獨立復算 Backtrader 每日淨值；編寫 4 項 Python 自動化測試，覆蓋重複入庫、數據源切換、復權價與日期邊界，並用 SQL 和 pandas 交叉驗證缺失或並列數據下的排名。</li><li>月勝率 64.23%，跑贏基準月份佔比 48.91%；回測區間 2015-07-01 – 2026-12-07。</li></ul>
           <div class="card-controls detail-only">
@@ -383,6 +395,7 @@ html.op-motion #op-panel{opacity:0;}
       <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/financial-news-sentiment" target="_blank" rel="noopener">github.com/licai666/financial-news-sentiment</a></p>
       
       
+      
     </article>
     <article class="project-card reveal" id="project-review-rating" data-expanded="false">
       <div class="card-head">
@@ -391,6 +404,7 @@ html.op-motion #op-panel{opacity:0;}
         <p class="card-subtitle">文本分類 · jieba 分詞</p>
       </div>
       <ul class="summary-list"><li>用 Python 採集帶評分的豆瓣影評（約 89.8 萬條），以用戶給出的 1–5 星作為監督學習標籤；用 jieba 分詞、過濾停用詞，將評論轉換為詞頻特徵。</li><li>比較多項式樸素貝葉斯、支持向量機和 K 近鄰，選用畢設實驗中表現最好的樸素貝葉斯模型，準確率 91.32%，編寫接收新影評並返回預測星級的函數。</li></ul>
+      
       
       
       
@@ -405,6 +419,7 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>共同開展基於 KDD99 入侵檢測數據的 R-SVM 特徵篩選與降維研究，使用 MATLAB 與 LIBSVM：10,000 樣本組中，論文實驗準確率 96.21%，訓練耗時 25 秒；對照的隨機森林與蟻群聚類預選方法耗時 47 秒和 36 秒。</li><li>《基於 R-SVM 算法的釣魚網頁檢測研究》。Journal of Physics: Conference Series，1757（2021），012058，EI Compendex 收錄。DOI：10.1088/1742-6596/1757/1/012058。</li></ul>
       
       
+      <p class="repo-link">論文鏈接：<a href="https://doi.org/10.1088/1742-6596/1757/1/012058" target="_blank" rel="noopener">doi.org/10.1088/1742-6596/1757/1/012058</a></p>
       
       
     </article>
@@ -414,17 +429,23 @@ html.op-motion #op-panel{opacity:0;}
         <h3 class="card-title">6. 財經大數據工程</h3>
         <p class="card-subtitle">Hadoop · HDFS · MapReduce</p>
       </div>
-      <ul class="summary-list"><li>團隊使用三節點 Hadoop 集群，以 HDFS、MapReduce 存儲並彙總模擬交易，結合 Python、MySQL 完成數據採集入庫及查詢。</li></ul>
+      <ul class="summary-list"><li>團隊使用三節點 Hadoop 集群，以 HDFS、MapReduce 存儲並彙總模擬交易，結合 Python、MySQL 完成數據採集入庫及查詢。</li><li>數據來自模擬交易的行情與成交記錄：先用 Python 採集、清洗成結構化數據，再存入集群與數據庫，供後續統計和查詢。</li></ul>
       
       
       
       
+          <ul class="detail-list detail-only"><li>採集與入庫：用 Python 編寫採集腳本，將模擬交易的行情與成交記錄清洗整理，分別寫入 HDFS 與 MySQL。</li><li>分佈式彙總：編寫 MapReduce 程序，按股票代碼與日期彙總成交量、成交額等統計量，彙總結果回存 MySQL。</li><li>查詢與核對：用 SQL 進行條件查詢與多表關聯，核對彙總結果與原始記錄是否一致。</li></ul>
+          <div class="card-controls detail-only">
+            <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
+          </div>
+      <button type="button" class="btn-expand" data-action="expand">展開全部細節 ▾</button>
     </article></div>
 </section>
 
 <section class="skills-section reveal">
   <h2 class="section-label">技能與證據</h2>
   <p class="section-hint">鼠標懸停或點擊標籤，查看它在項目裡的出處。</p>
+  <button id="skills-all-btn" type="button">展開全部證據</button>
   <div class="skill-flow"><div class="skill-group"><h3 class="skill-group-name">編程語言</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">Python<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>板塊輪動、新聞情緒、影評預測等項目的主要開發語言</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">SQL<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>板塊輪動數據庫：與 pandas 交叉校驗動量排名，結果一致</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">MATLAB<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>R-SVM 論文：使用 MATLAB 與 LIBSVM 完成分類實驗</p></div></div></div></div><div class="skill-group"><h3 class="skill-group-name">數據與機器學習</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">pandas<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>板塊輪動回測：行情數據處理與回測計算，並與 Backtrader 交叉驗證</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">NumPy<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>板塊輪動回測：收益率、波動率、夏普比率等指標計算</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">scikit-learn<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>中文影評畢設：樸素貝葉斯、支持向量機、K 近鄰三種分類器對比</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">支持向量機 / 樸素貝葉斯 / K 近鄰<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>中文影評畢設：三種分類器對比選型</p><p>R-SVM 論文：R-SVM 特徵篩選與檢測評估</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">特徵選擇<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>R-SVM 論文：從高維特徵中篩除冗餘特徵並降維</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">網頁/數據採集<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>金融新聞情緒項目：採集英文財經新聞標題並去重</p><p>中文影評畢設：採集豆瓣影評數據</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">中文分詞<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>中文影評畢設：jieba 分詞、過濾停用詞</p></div></div></div></div><div class="skill-group"><h3 class="skill-group-name">量化研究</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">Backtrader<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>板塊輪動回測：獨立復刻回測邏輯，145 次月末選股與 pandas 版逐次一致</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">IBKR API<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>美股股票與期權交易系統：行情接入與模擬下單</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">因子研究<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>金融新闻情绪项目：词典法情绪评分与行业聚合，对照纯动量排名</p></div></div></div></div><div class="skill-group"><h3 class="skill-group-name">數據庫與工程</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">SQLite<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>板塊輪動項目：存儲 11 只行業 ETF 與 SPY 的 36,366 條無重複日線</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">MySQL<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>財經大數據工程：結合 Python、MySQL 完成數據採集入庫及查詢</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Hadoop（HDFS / MapReduce）<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>財經大數據工程：三節點 Hadoop 集群，HDFS、MapReduce 存儲並彙總模擬交易數據</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Linux<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Hadoop 集群與雲端服務器的運行環境</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Python unittest<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>板塊輪動回測項目：編寫 4 項自動化測試，覆蓋重複入庫、數據源切換、復權價與日期邊界</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Git<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>公開項目的版本管理，代碼託管在 GitHub</p></div></div></div></div><div class="skill-group"><h3 class="skill-group-name">AI 研發與測試</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">AI 輔助開發<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>期權交易系統與回測項目：Claude Code、Codex、DeepSeek 協作開發與測試，Kimi 獨立離線複審，Grok 盤後覆盤；多模型對照互檢、代碼審查與迴歸測試</p></div></div></div></div><div class="skill-group"><h3 class="skill-group-name">語言</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">IELTS 6.0<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>雅思學術類（Academic）成績</p></div></div></div></div></div>
 </section>
 
@@ -775,6 +796,14 @@ document.querySelectorAll('.skill-chip').forEach(function(chip){
 var toTop = document.getElementById('to-top');
 window.addEventListener('scroll', function(){ toTop.classList.toggle('show', window.scrollY > 600); });
 toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+var sBtn = document.getElementById('skills-all-btn');
+sBtn.addEventListener('click', function(){
+  var sec = sBtn.closest('section');
+  var on = sec.classList.toggle('skills-all');
+  var lang = document.documentElement.lang || '';
+  var labels = lang.indexOf('en') === 0 ? ['Hide all evidence', 'Show all evidence'] : (lang.indexOf('Hant') > -1 ? ['收起全部證據', '展開全部證據'] : ['收起全部证据', '展开全部证据']);
+  sBtn.textContent = on ? labels[0] : labels[1];
+});
 document.addEventListener('click', function(){
   document.querySelectorAll('.skill-chip.open').forEach(function(c){ c.classList.remove('open'); });
 });

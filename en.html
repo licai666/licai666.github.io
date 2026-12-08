@@ -84,7 +84,10 @@ p.sub{font-size:18px; max-width:620px; margin:0 0 40px;}
 .projects-section, .skills-section, .timeline-section{
   max-width:1120px; margin:0 auto; padding:40px 48px;
 }
-.project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px; align-items:start;}
+.project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+.project-card{display:flex; flex-direction:column;}
+.project-card .btn-expand{margin-top:auto; align-self:flex-start;}
+.project-card[data-expanded="true"]{grid-column:1/-1;}
 .project-card{
   background:var(--band); border-radius:var(--radius-card); padding:28px;
   box-shadow:var(--shadow-1); display:flex; flex-direction:column; gap:12px;
@@ -136,6 +139,13 @@ body[data-mode="expanded"] .project-card .btn-expand{display:none;}
 .skill-ev p{margin:0 0 6px; font-size:12.5px; line-height:1.6; color:var(--body);}
 .skill-ev p:last-child{margin-bottom:0;}
 .skill-close{position:absolute; top:4px; right:6px; border:none; background:none; font-size:16px; line-height:1; color:var(--benchmark); cursor:pointer; padding:4px;}
+#skills-all-btn{margin:0 0 16px; padding:7px 16px; border:1px solid rgba(35,33,28,.25); background:none; border-radius:999px; font-size:13px; color:var(--body); cursor:pointer;}
+#skills-all-btn:hover{border-color:var(--accent); color:var(--accent);}
+.skills-section.skills-all .skill-ev{display:block; position:static; width:auto; max-width:300px; box-shadow:none; margin-top:8px;}
+.skills-section.skills-all .skill-close{display:none;}
+.skills-section.skills-all .skill-chip{vertical-align:top;}
+.skills-section > .skill-flow{display:grid; grid-template-columns:1fr 1fr; gap:6px 36px; align-items:start;}
+@media (max-width:760px){.skills-section > .skill-flow{grid-template-columns:1fr;}}
 .skill-chip.open .skill-ev{display:block;}
 @media (hover:hover){
   .skill-chip:hover .skill-ev{display:block;}
@@ -350,6 +360,7 @@ html.op-motion #op-panel{opacity:0;}
       
       <p class="repo-link">Repository:<a href="https://github.com/licai666/paper-desk" target="_blank" rel="noopener">github.com/licai666/paper-desk</a></p>
       
+      
           <ul class="detail-list detail-only"><li>When prices move fast, single legs or directional spreads; when the tape is calm, iron condors or butterflies assessed against the GEX (gamma exposure) heatmap.</li><li>Manually adjusted paper-strategy signal rules with reference to market news and sentiment; tested event risk with overnight positions — the program pauses new entries around major releases such as US CPI, and flags missing economic-calendar data explicitly.</li><li>Judgment is assigned to Grok and Muse, both resident in the cloud: US trading hours fall in the Beijing night, and cloud instances stay online around the clock regardless of whether local devices are on. The two are given matched comparison tasks — existing strategy conclusions are hidden, each model reads the charts and judges independently, and when a candidate trade is proposed it must state its reasons for accepting, rejecting or resizing it; the program then verifies contract quotes and plan validity.</li><li>A framework demo of the same architecture is public on GitHub (repo: paper-desk; sample strategies + synthetic data). The real strategies, live data feeds and broker connection are not public.</li><li>开发与复核分工：Claude Code、OpenAI Codex 与 DeepSeek 协作开发、调试与测试策略逻辑和订单执行模块，Kimi 独立离线复审，Grok 辅助盘后复盘；模拟成交与券商记录逐笔核对，信号回放复盘参数、限价与止盈设置。</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">Collapse ×</button>
@@ -365,6 +376,7 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>Tracks 11 US sector ETFs against SPY in Python and SQLite, incrementally maintaining adjusted daily prices (36,366 rows, zero duplicates); ranks by dual momentum — the average of 3-month and 12-month returns — and holds the top three equally weighted, rebalanced monthly: 139 rebalances.</li><li>Annualized return 14.29% (SPY 13.30%), max drawdown -31.0% (SPY -33.7%), Sharpe 0.82 (SPY 0.75), final NAV 4.61 (SPY 4.17).</li></ul>
       <p class="caveat">⚠ Months beating the benchmark: 48.91%, under half — the edge comes from win magnitude and drawdown control. Historical backtest (in-sample); not a promise of returns.</p>
       <p class="repo-link">Repository:<a href="https://github.com/licai666/us-sector-rotation" target="_blank" rel="noopener">github.com/licai666/us-sector-rotation</a></p>
+      
       
           <ul class="detail-list detail-only"><li>Strategy iteration: the first version used a single 6-month momentum window — 10.53% annualized, behind SPY (13.03%) — because a single window is oversensitive to regime shifts; switching to dual momentum (average of 3-month and 12-month returns) lifted it to 14.29%. The backtest engine was independently replicated in Backtrader (replicating the original rules; all 145 month-end selections matched), and daily position checks located a return-attribution difference on rebalance dates.</li><li>Independently recomputed Backtrader's daily NAV from cash, positions and fees; wrote 4 Python automated tests covering duplicate ingestion, data-source failover, adjusted prices and date boundaries; cross-validated rankings under missing or tied data with SQL and pandas.</li><li>Monthly win rate 64.23%; months beating the benchmark 48.91%; backtest window 2015-07-01 – 2026-12-07.</li></ul>
           <div class="card-controls detail-only">
@@ -383,6 +395,7 @@ html.op-motion #op-panel{opacity:0;}
       <p class="repo-link">Repository:<a href="https://github.com/licai666/financial-news-sentiment" target="_blank" rel="noopener">github.com/licai666/financial-news-sentiment</a></p>
       
       
+      
     </article>
     <article class="project-card reveal" id="project-review-rating" data-expanded="false">
       <div class="card-head">
@@ -391,6 +404,7 @@ html.op-motion #op-panel{opacity:0;}
         <p class="card-subtitle">Text classification · jieba segmentation</p>
       </div>
       <ul class="summary-list"><li>Collected rated Douban movie reviews in Python (about 898,000), using user-given 1–5 stars as supervised labels; segmented text with jieba, filtered stop words, and converted reviews into word-frequency features.</li><li>Compared multinomial Naive Bayes, SVM and k-NN; chose the best-performing Naive Bayes model at 91.32% accuracy, and wrapped it in a function that takes a new review and returns a predicted star rating.</li></ul>
+      
       
       
       
@@ -405,6 +419,7 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>Co-authored a study of R-SVM feature selection and dimensionality reduction on KDD99 intrusion data, using MATLAB and LIBSVM: on the 10,000-sample set, the paper's experiments reached 96.21% accuracy with 25 s training time, versus 47 s and 36 s for the random-forest and ant-clustering preselection baselines.</li><li>Research on Phishing Website Detection Based on R-SVM Algorithm. Journal of Physics: Conference Series, 1757 (2021), 012058, EI Compendex indexed. DOI: 10.1088/1742-6596/1757/1/012058.</li></ul>
       
       
+      <p class="repo-link">Paper link:<a href="https://doi.org/10.1088/1742-6596/1757/1/012058" target="_blank" rel="noopener">doi.org/10.1088/1742-6596/1757/1/012058</a></p>
       
       
     </article>
@@ -414,17 +429,23 @@ html.op-motion #op-panel{opacity:0;}
         <h3 class="card-title">6. Financial Big Data Engineering</h3>
         <p class="card-subtitle">Hadoop · HDFS · MapReduce</p>
       </div>
-      <ul class="summary-list"><li>The team used a three-node Hadoop cluster, storing and aggregating simulated trading data with HDFS and MapReduce, and used Python and MySQL for data collection, loading and querying.</li></ul>
+      <ul class="summary-list"><li>The team used a three-node Hadoop cluster, storing and aggregating simulated trading data with HDFS and MapReduce, and used Python and MySQL for data collection, loading and querying.</li><li>The data came from simulated-trading market and trade records: Python collected and cleaned them into structured data, stored in the cluster and the database for later statistics and queries.</li></ul>
       
       
       
       
+          <ul class="detail-list detail-only"><li>Collection and loading: Python scripts collected simulated-trading market and trade records, cleaned and structured them, and wrote them into HDFS and MySQL.</li><li>Distributed aggregation: MapReduce programs aggregated volume and turnover by ticker and date, with the results written back to MySQL.</li><li>Queries and checks: SQL conditional queries and multi-table joins verified the aggregates against the raw records.</li></ul>
+          <div class="card-controls detail-only">
+            <button type="button" class="btn-collapse" data-action="collapse">Collapse ×</button>
+          </div>
+      <button type="button" class="btn-expand" data-action="expand">Expand all details ▾</button>
     </article></div>
 </section>
 
 <section class="skills-section reveal">
   <h2 class="section-label">Skills & Evidence</h2>
   <p class="section-hint">Hover over a tag, or tap it, to see where it was used in the projects.</p>
+  <button id="skills-all-btn" type="button">Show all evidence</button>
   <div class="skill-flow"><div class="skill-group"><h3 class="skill-group-name">Programming Languages</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">Python<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Main development language for the sector-rotation, news-sentiment and movie-review projects</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">SQL<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Sector-rotation database: momentum rankings cross-checked between SQL and pandas, with identical results</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">MATLAB<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>R-SVM paper: classification experiments run with MATLAB and LIBSVM</p></div></div></div></div><div class="skill-group"><h3 class="skill-group-name">Data & Machine Learning</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">pandas<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Sector-rotation backtest: market-data processing and backtest computation, cross-checked against Backtrader</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">NumPy<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Sector-rotation backtest: computing returns, volatility, Sharpe ratio and other metrics</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">scikit-learn<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Movie-review thesis: compared Naive Bayes, SVM and KNN classifiers</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">SVM / Naive Bayes / k-NN<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Movie-review thesis: compared three classifiers for model selection</p><p>R-SVM paper: R-SVM feature selection & detection evaluation</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Feature selection<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>R-SVM paper: removing redundant features from high-dimensional data and reducing dimensionality</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Web / data collection<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>News-sentiment project: collecting and deduplicating English financial-news headlines</p><p>Movie-review thesis: collecting Douban review data</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Chinese word segmentation<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Movie-review thesis: jieba segmentation, stop-word filtering</p></div></div></div></div><div class="skill-group"><h3 class="skill-group-name">Quantitative Research</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">Backtrader<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Sector-rotation backtest: independently replicated the backtest logic; all 145 month-end selections match the pandas version</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">IBKR API<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>US stock & options trading system: market-data feed and paper order routing</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Factor Research<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>金融新闻情绪项目：词典法情绪评分与行业聚合，对照纯动量排名</p></div></div></div></div><div class="skill-group"><h3 class="skill-group-name">Databases & Engineering</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">SQLite<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Sector-rotation project: stores 36,366 duplicate-free daily bars for 11 sector ETFs and SPY</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">MySQL<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Financial Big Data Engineering: data collection, loading and querying with Python and MySQL</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Hadoop (HDFS / MapReduce)<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Financial Big Data Engineering: three-node Hadoop cluster; HDFS and MapReduce for storing and aggregating simulated trading data</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Linux<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Runtime environment for the Hadoop cluster and cloud servers</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Python unittest<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Sector rotation backtest: wrote 4 automated tests covering duplicate ingestion, data-source failover, adjusted prices and date boundaries</p></div></div><div class="skill-chip"><button class="skill-pill" type="button">Git<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Version control for the public projects; code hosted on GitHub</p></div></div></div></div><div class="skill-group"><h3 class="skill-group-name">AI Development & Testing</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">AI-Assisted Development<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>Options trading system and backtest projects: Claude Code, Codex and DeepSeek for collaborative development and testing, Kimi for independent offline review, Grok for after-hours reviews; multi-model cross-checking, code review and regression testing</p></div></div></div></div><div class="skill-group"><h3 class="skill-group-name">Languages</h3><div class="skill-flow"><div class="skill-chip"><button class="skill-pill" type="button">IELTS 6.0<span class="skill-caret">+</span></button><div class="skill-ev"><button class="skill-close" type="button" aria-label="关闭">×</button><p>IELTS Academic test score</p></div></div></div></div></div>
 </section>
 
@@ -775,6 +796,14 @@ document.querySelectorAll('.skill-chip').forEach(function(chip){
 var toTop = document.getElementById('to-top');
 window.addEventListener('scroll', function(){ toTop.classList.toggle('show', window.scrollY > 600); });
 toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+var sBtn = document.getElementById('skills-all-btn');
+sBtn.addEventListener('click', function(){
+  var sec = sBtn.closest('section');
+  var on = sec.classList.toggle('skills-all');
+  var lang = document.documentElement.lang || '';
+  var labels = lang.indexOf('en') === 0 ? ['Hide all evidence', 'Show all evidence'] : (lang.indexOf('Hant') > -1 ? ['收起全部證據', '展開全部證據'] : ['收起全部证据', '展开全部证据']);
+  sBtn.textContent = on ? labels[0] : labels[1];
+});
 document.addEventListener('click', function(){
   document.querySelectorAll('.skill-chip.open').forEach(function(c){ c.classList.remove('open'); });
 });
