@@ -228,7 +228,7 @@ footer.site-footer{
 }
 #op-head{position:absolute;top:18%;left:0;right:0;text-align:center;color:#fff;padding:0 20px;z-index:2;}
 #op-head .op-eb{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;text-shadow:0 1px 10px rgba(35,33,28,.5);margin-bottom:18px;}
-#op-head .op-h1{font-family:"Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(28px,4.2vw,52px);color:#fff;text-shadow:0 2px 20px rgba(35,33,28,.5);margin:0;}
+#op-head .op-h1{font-family:"Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(28px,4.2vw,52px);color:#fff;text-shadow:0 2px 24px rgba(35,33,28,.85),0 0 3px rgba(35,33,28,.7);margin:0;}
 #op-head .op-h1 em{font-style:normal;color:var(--accent);}
 #op-head .op-hint{margin-top:20px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.26em;color:#fff;opacity:.85;text-shadow:0 1px 8px rgba(35,33,28,.5);}
 #op-panel{
@@ -319,24 +319,24 @@ html.op-motion #op-panel{opacity:0;}
 
   <div class="figure-row">
         <div class="figure">
-          <span class="value">14.29%</span>
-          <span class="bench">(SPY 13.30%)</span>
-          <span class="label">Sector rotation · Annualized return</span>
+          <span class="value">36,366</span>
+          <span class="bench"></span>
+          <span class="label">Sector database · daily rows</span>
         </div>
         <div class="figure">
-          <span class="value">4.61</span>
-          <span class="bench">(SPY 4.17)</span>
-          <span class="label">Sector rotation · Final NAV</span>
+          <span class="value">897,795</span>
+          <span class="bench"></span>
+          <span class="label">Douban review corpus</span>
         </div>
         <div class="figure">
-          <span class="value">-31.0%</span>
-          <span class="bench">(SPY -33.7%)</span>
-          <span class="label">Sector rotation · Max drawdown</span>
+          <span class="value">96.21%</span>
+          <span class="bench"></span>
+          <span class="label">R-SVM paper · experiment accuracy</span>
         </div>
         <div class="figure">
-          <span class="value">0.82</span>
-          <span class="bench">(SPY 0.75)</span>
-          <span class="label">Sector rotation · Sharpe ratio</span>
+          <span class="value">139</span>
+          <span class="bench"></span>
+          <span class="label">Sector rotation · rebalances</span>
         </div></div>
 
   <div class="intent-line">
@@ -395,9 +395,13 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>Applied undergraduate text-analysis experience to English financial news without human sentiment labels: wrote the collector, filtered headlines by ETF ticker and deduplicated them, scored them with a financial lexicon, and aggregated each sector's monthly news tilt on rebalance dates.</li><li>Compared both selection methods on the same sector pool in months with news: adding news scores changed the momentum top-three in 5 of 8 rebalance months; at June month-end, healthcare replaced industrials while technology and energy stayed.</li></ul>
       <p class="caveat">⚠ The sample covers only 8 rebalance months — small. Presented as an extension experiment on the same backtest system, not as a firm conclusion.</p>
       
+          <ul class="detail-list detail-only"><li>Data: 416 real English financial-news headlines, filtered by ETF ticker and deduplicated, scored one by one with a financial lexicon, and aggregated on each rebalance date into that month's sentiment tilt per sector.</li><li>Comparison design: the same sectors with news in a month and the same backtest engine, toggling only whether the news score is added, then comparing the monthly top-three momentum lists — they differed in 5 of the 8 periods.</li></ul>
+          <div class="card-controls detail-only">
+            <button type="button" class="btn-collapse" data-action="collapse">Collapse ×</button>
+          </div>
       <p class="repo-link">Repository:<a href="https://github.com/licai666/financial-news-sentiment" target="_blank" rel="noopener">github.com/licai666/financial-news-sentiment</a></p>
       
-      
+      <button type="button" class="btn-expand" data-action="expand">Expand all details ▾</button>
     </article>
     <article class="project-card reveal" id="project-review-rating" data-expanded="false">
       <div class="card-head">
@@ -425,9 +429,13 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>Co-authored a study of R-SVM feature selection and dimensionality reduction on KDD99 intrusion data, using MATLAB and LIBSVM: on the 10,000-sample set, the paper's experiments reached 96.21% accuracy with 25 s training time, versus 47 s and 36 s for the random-forest and ant-clustering preselection baselines.</li><li>Research on Phishing Website Detection Based on R-SVM Algorithm. Journal of Physics: Conference Series, 1757 (2021), 012058, EI Compendex indexed. DOI: 10.1088/1742-6596/1757/1/012058.</li></ul>
       
       
+          <ul class="detail-list detail-only"><li>Method: R-SVM first screens the high-dimensional features and reduces dimensionality, then a classifier is trained — the aim is to shorten training time while holding detection accuracy.</li><li>Comparison basis: on the same 10,000-sample set, random-forest preselection took 47 seconds and ant-colony clustering preselection 36 seconds; this method trained in 25 seconds at 96.21% accuracy.</li></ul>
+          <div class="card-controls detail-only">
+            <button type="button" class="btn-collapse" data-action="collapse">Collapse ×</button>
+          </div>
       
       <p class="repo-link">Paper link:<a href="https://doi.org/10.1088/1742-6596/1757/1/012058" target="_blank" rel="noopener">doi.org/10.1088/1742-6596/1757/1/012058</a></p>
-      
+      <button type="button" class="btn-expand" data-action="expand">Expand all details ▾</button>
     </article>
     <article class="project-card reveal" id="project-hadoop" data-expanded="false">
       <div class="card-head">
@@ -734,16 +742,16 @@ html.op-motion #op-panel{opacity:0;}
     scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
     onUpdate: function(){ drawFrame(tl.progress()); }
   });
-  tl.to(head, { opacity: 0, y: -28, ease: 'none', duration: 0.28 }, 0);
-  tl.to(vign, { '--op-fog-r': '58%', ease: 'none', duration: 0.65 }, 0);
-  tl.to(vign, { opacity: 0, ease: 'none', duration: 0.3 }, 0.65);
-  tl.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'none', duration: 0.22 }, 0.78);
+  tl.to(head, { opacity: 0, y: -28, ease: 'none', duration: 0.22 }, 0);
+  tl.to(vign, { '--op-fog-r': '58%', ease: 'none', duration: 0.5 }, 0);
+  tl.to(vign, { opacity: 0, ease: 'none', duration: 0.25 }, 0.5);
+  tl.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'none', duration: 0.25 }, 0.55);
   var lineEl = panel.querySelector('.op-line');
   if (lineEl){
     var len = lineEl.getTotalLength ? lineEl.getTotalLength() : 1000;
     lineEl.style.strokeDasharray = len;
     lineEl.style.strokeDashoffset = len;
-    tl.to(lineEl, { strokeDashoffset: 0, ease: 'none', duration: 0.2 }, 0.80);
+    tl.to(lineEl, { strokeDashoffset: 0, ease: 'none', duration: 0.2 }, 0.60);
   }
   drawFrame(0);
 

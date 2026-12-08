@@ -228,7 +228,7 @@ footer.site-footer{
 }
 #op-head{position:absolute;top:18%;left:0;right:0;text-align:center;color:#fff;padding:0 20px;z-index:2;}
 #op-head .op-eb{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.3em;text-shadow:0 1px 10px rgba(35,33,28,.5);margin-bottom:18px;}
-#op-head .op-h1{font-family:"Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(28px,4.2vw,52px);color:#fff;text-shadow:0 2px 20px rgba(35,33,28,.5);margin:0;}
+#op-head .op-h1{font-family:"Noto Serif SC",Georgia,serif;font-weight:600;font-size:clamp(28px,4.2vw,52px);color:#fff;text-shadow:0 2px 24px rgba(35,33,28,.85),0 0 3px rgba(35,33,28,.7);margin:0;}
 #op-head .op-h1 em{font-style:normal;color:var(--accent);}
 #op-head .op-hint{margin-top:20px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.26em;color:#fff;opacity:.85;text-shadow:0 1px 8px rgba(35,33,28,.5);}
 #op-panel{
@@ -319,24 +319,24 @@ html.op-motion #op-panel{opacity:0;}
 
   <div class="figure-row">
         <div class="figure">
-          <span class="value">14.29%</span>
-          <span class="bench">(SPY 13.30%)</span>
-          <span class="label">板塊輪動 · 年化收益</span>
+          <span class="value">36,366</span>
+          <span class="bench"></span>
+          <span class="label">板塊數據庫 · 日線條數</span>
         </div>
         <div class="figure">
-          <span class="value">4.61</span>
-          <span class="bench">(SPY 4.17)</span>
-          <span class="label">板塊輪動 · 期末淨值</span>
+          <span class="value">89.8 萬條</span>
+          <span class="bench"></span>
+          <span class="label">豆瓣影評語料</span>
         </div>
         <div class="figure">
-          <span class="value">-31.0%</span>
-          <span class="bench">(SPY -33.7%)</span>
-          <span class="label">板塊輪動 · 最大回撤</span>
+          <span class="value">96.21%</span>
+          <span class="bench"></span>
+          <span class="label">R-SVM 論文 · 實驗準確率</span>
         </div>
         <div class="figure">
-          <span class="value">0.82</span>
-          <span class="bench">(SPY 0.75)</span>
-          <span class="label">板塊輪動 · 夏普比率</span>
+          <span class="value">139</span>
+          <span class="bench"></span>
+          <span class="label">板塊輪動 · 調倉次數</span>
         </div></div>
 
   <div class="intent-line">
@@ -395,9 +395,13 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>將本科文本分析經驗用於缺少人工情緒標籤的英文財經新聞：編寫採集程序，按 ETF 代碼過濾標題並去重，用金融詞典評分，在調倉日彙總各板塊當月的新聞傾向。</li><li>在當月有新聞的同一組板塊中比較兩種選法：8 個調倉月裡，加入新聞評分使 5 個月的動量前三名單發生變化；6 月末醫療取代工業，科技和能源保留。</li></ul>
       <p class="caveat">⚠ 樣本僅覆蓋 8 個調倉月，規模小，作為同一回測體系上的延伸實驗呈現，不作為穩定結論。</p>
       
+          <ul class="detail-list detail-only"><li>數據：416 條真實英文財經新聞標題，按 ETF 代碼過濾、去重後用金融詞典逐條評分，在調倉日彙總成各板塊當月的情緒傾向。</li><li>對照方法：同一組當月有新聞的板塊、同一套回測引擎，只切換是否加入新聞評分，比對每月動量前三名單的變化——8 期裡 5 期不同。</li></ul>
+          <div class="card-controls detail-only">
+            <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
+          </div>
       <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/financial-news-sentiment" target="_blank" rel="noopener">github.com/licai666/financial-news-sentiment</a></p>
       
-      
+      <button type="button" class="btn-expand" data-action="expand">展開全部細節 ▾</button>
     </article>
     <article class="project-card reveal" id="project-review-rating" data-expanded="false">
       <div class="card-head">
@@ -425,9 +429,13 @@ html.op-motion #op-panel{opacity:0;}
       <ul class="summary-list"><li>共同開展基於 KDD99 入侵檢測數據的 R-SVM 特徵篩選與降維研究，使用 MATLAB 與 LIBSVM：10,000 樣本組中，論文實驗準確率 96.21%，訓練耗時 25 秒；對照的隨機森林與蟻群聚類預選方法耗時 47 秒和 36 秒。</li><li>《基於 R-SVM 算法的釣魚網頁檢測研究》。Journal of Physics: Conference Series，1757（2021），012058，EI Compendex 收錄。DOI：10.1088/1742-6596/1757/1/012058。</li></ul>
       
       
+          <ul class="detail-list detail-only"><li>方法：先用 R-SVM 從高維特徵中篩選並降維，再訓練分類器，目標是在保持檢測準確率的同時縮短訓練耗時。</li><li>對照口徑：同一 10,000 樣本組，隨機森林預選 47 秒、蟻群聚類預選 36 秒，本方法 25 秒完成訓練、準確率 96.21%。</li></ul>
+          <div class="card-controls detail-only">
+            <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
+          </div>
       
       <p class="repo-link">論文鏈接：<a href="https://doi.org/10.1088/1742-6596/1757/1/012058" target="_blank" rel="noopener">doi.org/10.1088/1742-6596/1757/1/012058</a></p>
-      
+      <button type="button" class="btn-expand" data-action="expand">展開全部細節 ▾</button>
     </article>
     <article class="project-card reveal" id="project-hadoop" data-expanded="false">
       <div class="card-head">
@@ -734,16 +742,16 @@ html.op-motion #op-panel{opacity:0;}
     scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
     onUpdate: function(){ drawFrame(tl.progress()); }
   });
-  tl.to(head, { opacity: 0, y: -28, ease: 'none', duration: 0.28 }, 0);
-  tl.to(vign, { '--op-fog-r': '58%', ease: 'none', duration: 0.65 }, 0);
-  tl.to(vign, { opacity: 0, ease: 'none', duration: 0.3 }, 0.65);
-  tl.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'none', duration: 0.22 }, 0.78);
+  tl.to(head, { opacity: 0, y: -28, ease: 'none', duration: 0.22 }, 0);
+  tl.to(vign, { '--op-fog-r': '58%', ease: 'none', duration: 0.5 }, 0);
+  tl.to(vign, { opacity: 0, ease: 'none', duration: 0.25 }, 0.5);
+  tl.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'none', duration: 0.25 }, 0.55);
   var lineEl = panel.querySelector('.op-line');
   if (lineEl){
     var len = lineEl.getTotalLength ? lineEl.getTotalLength() : 1000;
     lineEl.style.strokeDasharray = len;
     lineEl.style.strokeDashoffset = len;
-    tl.to(lineEl, { strokeDashoffset: 0, ease: 'none', duration: 0.2 }, 0.80);
+    tl.to(lineEl, { strokeDashoffset: 0, ease: 'none', duration: 0.2 }, 0.60);
   }
   drawFrame(0);
 
