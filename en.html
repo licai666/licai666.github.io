@@ -64,7 +64,7 @@ h1.slogan em{font-style:normal; color:var(--accent);}
 p.sub{font-size:18px; max-width:620px; margin:0 0 40px;}
 
 .figure-row{
-  display:grid; grid-template-columns:repeat(5,1fr);
+  display:grid; grid-template-columns:repeat(4,1fr);
   border-top:1px solid rgba(35,33,28,.12); border-bottom:1px solid rgba(35,33,28,.12);
   margin-bottom:24px;
 }
@@ -318,11 +318,6 @@ html.op-motion #op-panel{opacity:0;}
           <span class="value">0.82</span>
           <span class="bench">(SPY 0.75)</span>
           <span class="label">Sector rotation · Sharpe ratio</span>
-        </div>
-        <div class="figure">
-          <span class="value">5,268</span>
-          <span class="bench">0 errors</span>
-          <span class="label">YHS · decision cycles on its first night</span>
         </div></div>
 
   <div class="intent-line">
@@ -336,12 +331,12 @@ html.op-motion #op-panel{opacity:0;}
   <div class="project-grid">
     <article class="project-card reveal" id="project-yhs" data-expanded="false">
       <div class="card-head">
-        <span class="card-tag">Paper trading — live</span>
+        <span class="card-tag">Paper Trading</span>
         <h3 class="card-title">1. US Stock & Options Quantitative Trading System (YHS)</h3>
-        <p class="card-subtitle">Personal project · IBKR API · Running continuously</p>
+        <p class="card-subtitle">Personal Project · IBKR API</p>
       </div>
-      <ul class="summary-list"><li>Led requirements, acceptance and paper-trading operations; built, with AI assistance, a trading system on the IBKR API and third-party market data covering US equities, single-stock options and SPX index options, integrating market data, signals, strategies, order routing and accounting; opportunities screened with gamma exposure (GEX), unusual options flow, volatility and news sentiment。</li><li>Ran 5,268 decision cycles on its first night with zero errors.</li><li>Re-checked two paper butterfly openings against broker fill IDs: direction, quantity, price and commission matched on all six legs — but the local ledger timestamps all six fills 8 hours earlier than the broker records, even before the trading signals. An anomaly in the evidence chain, flagged as-is.</li></ul>
-      <p class="caveat">⚠ The six legs' fill timestamps are anomalous (8 hours earlier than the trading signals) and not yet explained. Stated plainly: the system is not yet verified as fully reliable.</p>
+      <ul class="summary-list"><li>Led requirements, acceptance and paper-trading operations; built, with AI assistance, a trading system on the IBKR API and third-party market data covering US equities, single-stock options and SPX index options, integrating market data, signals, strategies, order routing and accounting; opportunities screened with gamma exposure (GEX), unusual options flow, volatility and news sentiment。</li></ul>
+      
       <p class="repo-link">Repository:<a href="https://github.com/licai666/paper-desk" target="_blank" rel="noopener">github.com/licai666/paper-desk</a></p>
       
           <ul class="detail-list detail-only"><li>When prices move fast, single legs or directional spreads; when the tape is calm, iron condors or butterflies assessed against the GEX (gamma exposure) heatmap.</li><li>Manually adjusted paper-strategy signal rules with reference to market news and sentiment; tested event risk with overnight positions — the program pauses new entries around major releases such as US CPI, and flags missing economic-calendar data explicitly.</li><li>Designed controlled tasks for Grok and Muse: existing strategy conclusions were withheld so each model judged charts independently; when proposing trades, each had to state why to accept, reject or resize them; contract quotes and plan validity were checked programmatically.</li><li>A framework demo of the same architecture is public on GitHub (repo: paper-desk; sample strategies + synthetic data). The real strategies, live data feeds and broker connection are not public.</li><li>开发与复核分工：Claude Code、OpenAI Codex 与 DeepSeek 协作开发、调试与测试策略逻辑和订单执行模块，Kimi 独立离线复审，Grok 辅助盘后复盘；模拟成交与券商记录逐笔核对，信号回放复盘参数、限价与止盈设置。</li></ul>
@@ -442,7 +437,7 @@ html.op-motion #op-panel{opacity:0;}
     </div>
     <div class="timeline-item reveal">
       <h4 class="timeline-org">Master's-stage projects</h4>
-      <p class="timeline-role">US Sector Tracking & Rotation Backtest · 金融新闻情绪与行业轮动 · US Stock & Options Quantitative Trading System (YHS, in continuous operation)</p>
+      <p class="timeline-role">US Sector Tracking & Rotation Backtest · Financial News Sentiment & Sector Rotation · US Stock & Options Quantitative Trading System (YHS)</p>
       
     </div></div>
 </section>
@@ -535,7 +530,7 @@ html.op-motion #op-panel{opacity:0;}
 {k:["data source", "where does the data", "where is the data from", "market data source"], a:"The rotation and database projects use public market data (adjusted daily prices, 2014-2026); YHS market and options-chain data come from IBKR subscriptions."},
 {k:["backtrader", "replicate", "replication", "verify the backtest"], a:"The backtest engine was independently replicated in Backtrader (replicating the original rules): all 145 rebalance selections matched one by one, confirming the pandas backtest; NAV differences come from rebalance-timing conventions."},
 {k:["rebalance", "rules", "momentum", "window", "etf", "sector", "how does he select", "selection rule"], a:"Current rule — dual momentum: rank sectors by the average of their past 63-trading-day and 252-trading-day returns, hold the top three sector ETFs equally weighted at each month-end; 139 rebalances from 2015-2026. The original single 126-day momentum rule has been replaced."},
-{k:["options", "yhs", "trading system", "paper trading", "greeks", "gamma", "volatility"], a:"YHS is a US stock and options quantitative trading system (paper trading, not live): through the IBKR API and third-party market data it covers equities, single-stock options and SPX index options, screening single-leg, spread, iron-condor and butterfly structures with gamma exposure (GEX), unusual options flow, volatility and news sentiment. It ran 5,268 cycles with zero errors on its first night."},
+{k:["options", "yhs", "trading system", "paper trading", "greeks", "gamma", "volatility"], a:"YHS is a US stock and options quantitative trading system (paper trading, not live): through the IBKR API and third-party market data it covers equities, single-stock options and SPX index options, screening single-leg, spread, iron-condor and butterfly structures with gamma exposure (GEX), unusual options flow, volatility and news sentiment."},
 {k:["ibkr", "broker", "order", "api"], a:"YHS connects to market data and order placement through the IBKR API (paper account); options-chain data comes from an OPRA subscription and index data from Cboe."},
 {k:["hardest", "best work", "representative", "achievement", "challenge", "proud", "highlight project"], a:"The most representative project is YHS: it chains market data, signals, order placement, bookkeeping and reconciliation into a closed loop that must never double-order or misbook. It is running on a paper account; see the first project on this page."},
 {k:["sentiment", "news", "factor", "lexicon", "score"], a:"News sentiment is an extension experiment on the rotation backtest: 416 real financial headlines scored with a lexicon method; it changed the selection list in 5 of 8 rebalance months. The sample is only 8 months — a pipeline demonstration."},
