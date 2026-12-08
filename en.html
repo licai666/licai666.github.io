@@ -87,7 +87,9 @@ p.sub{font-size:18px; max-width:620px; margin:0 0 40px;}
 }
 .project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
 .project-card{display:flex; flex-direction:column;}
-.project-card .btn-expand{margin-top:auto; align-self:flex-start;}
+.project-card .btn-expand{align-self:flex-start;}
+.project-card .repo-link{margin-top:auto;}
+.project-card:not(:has(> .repo-link)) .btn-expand{margin-top:auto;}
 .project-card{
   background:var(--band); border-radius:var(--radius-card); padding:28px;
   box-shadow:var(--shadow-1); display:flex; flex-direction:column; gap:12px;
