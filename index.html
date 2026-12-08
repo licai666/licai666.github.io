@@ -743,16 +743,16 @@ html.op-motion #op-panel{opacity:0;}
     scrollTrigger: { trigger: track, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
     onUpdate: function(){ drawFrame(tl.progress()); }
   });
-  tl.to(head, { opacity: 0, y: -28, ease: 'none', duration: 0.14 }, 0.10);
-  tl.to(vign, { '--op-fog-r': '58%', ease: 'none', duration: 0.5 }, 0);
-  tl.to(vign, { opacity: 0, ease: 'none', duration: 0.25 }, 0.5);
-  tl.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'none', duration: 0.25 }, 0.45);
+  tl.to(head, { opacity: 0, y: -44, ease: 'none', duration: 0.12 }, 0.40);
+  tl.to(vign, { '--op-fog-r': '58%', ease: 'none', duration: 0.42 }, 0);
+  tl.to(vign, { opacity: 0, ease: 'none', duration: 0.25 }, 0.45);
+  tl.fromTo(panel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, ease: 'none', duration: 0.25 }, 0.50);
   var lineEl = panel.querySelector('.op-line');
   if (lineEl){
     var len = lineEl.getTotalLength ? lineEl.getTotalLength() : 1000;
     lineEl.style.strokeDasharray = len;
     lineEl.style.strokeDashoffset = len;
-    tl.to(lineEl, { strokeDashoffset: 0, ease: 'none', duration: 0.2 }, 0.50);
+    tl.to(lineEl, { strokeDashoffset: 0, ease: 'none', duration: 0.2 }, 0.55);
   }
   drawFrame(0);
 
