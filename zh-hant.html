@@ -11,7 +11,7 @@
 :root{
   --paper:#FDFAF1; --band:#F7F2E7; --band-deep:#F3EDDD;
   --ink:#23211C; --body:#454139; --accent:#BC5633;
-  --positive:#38714A; --benchmark:#96958F;
+  --positive:#38714A; --benchmark:#6E6A5E;
   --radius-card:12px; --radius-pill:999px; --radius-tag:8px;
   --shadow-1: 0 1px 2px rgba(35,33,28,.06);
 }
@@ -84,7 +84,7 @@ p.sub{font-size:18px; max-width:620px; margin:0 0 40px;}
 .projects-section, .skills-section, .timeline-section{
   max-width:1120px; margin:0 auto; padding:40px 48px;
 }
-.project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+.project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px; align-items:start;}
 .project-card{
   background:var(--band); border-radius:var(--radius-card); padding:28px;
   box-shadow:var(--shadow-1); display:flex; flex-direction:column; gap:12px;
@@ -126,27 +126,19 @@ body[data-mode="expanded"] .project-card[data-expanded="true"] .detail-only,
 body[data-mode="expanded"] .project-card .btn-expand{display:none;}
 .project-card[data-expanded="true"] .btn-expand{display:none;}
 
+.skill-group{margin-bottom:26px;}
+.skill-group-name{font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:600; color:var(--accent); letter-spacing:.06em; margin:0 0 12px;}
 .skill-flow{display:flex; flex-wrap:wrap; gap:10px;}
-.skill-pill{display:flex; flex-direction:column; align-items:flex-start;}
-.skill-tag{
-  font-family:"JetBrains Mono",monospace; font-size:13px; background:var(--band);
-  border:1px solid rgba(35,33,28,.14); border-radius:var(--radius-tag);
-  padding:8px 14px; cursor:pointer; color:var(--ink);
-}
-.skill-pill[data-open="true"] .skill-tag{border-color:var(--accent); font-weight:600;}
-.skill-pill[data-open="true"] .skill-evidence{max-height:260px; opacity:1;}
-.skill-evidence{
-  margin-top:8px; font-size:13px; background:var(--band-deep);
-  border-radius:var(--radius-tag); padding:10px 14px; max-width:420px;
-}
-.skill-evidence ul{margin:0; padding-left:1.1em;}
-.skill-tag{transition:transform .25s cubic-bezier(.22,1,.36,1), border-color .25s cubic-bezier(.22,1,.36,1);}
-.skill-tag:active{transform:scale(.97);}
+.skill-chip{display:flex; flex-direction:column; gap:3px; background:var(--band); border:1px solid rgba(35,33,28,.12); border-radius:12px; padding:10px 14px; max-width:350px;}
+.skill-name{font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:600; color:var(--ink);}
+.skill-ev{font-size:12px; line-height:1.55; color:var(--body);}
 
 .timeline-list{display:flex; flex-direction:column; gap:20px; border-left:2px solid rgba(35,33,28,.12); padding-left:24px;}
 .timeline-org{font-size:17px;}
-.timeline-role{margin:4px 0; font-size:15px;}
-.timeline-note{font-size:13px; color:var(--benchmark); margin:0;}
+.timeline-item{position:relative;}
+.timeline-item::before{content:""; position:absolute; left:-28px; top:7px; width:9px; height:9px; border-radius:50%; background:var(--accent);}
+.timeline-role{margin:4px 0; font-size:15px; text-wrap:pretty;}
+.timeline-note{font-size:13px; color:var(--benchmark); margin:0; text-wrap:pretty;}
 
 footer.site-footer{
   max-width:1120px; margin:0 auto; padding:32px 48px 56px;
@@ -154,6 +146,8 @@ footer.site-footer{
 }
 .footer-contact{display:flex; gap:20px; font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--body); margin-bottom:10px;}
 .footer-ai-note{font-size:12px; color:var(--benchmark); max-width:720px; margin:0;}
+.footer-meta{font-size:12px; color:var(--benchmark); margin:14px 0 0;}
+.footer-meta a{color:var(--body);}
 
 .ai-fab{
   position:fixed; right:28px; bottom:28px; background:var(--ink); color:var(--paper);
@@ -257,9 +251,7 @@ html.op-motion #op-panel{opacity:0;}
       <div class="op-dash">
         <div class="op-eb2"><span>美股行業板塊跟蹤與輪動回測</span><span>Python · SQLite · Backtrader</span></div>
         <p class="op-sub">年化收益 14.29%（SPY 13.30%），最大回撤 -31.0%（SPY -33.7%），夏普比率 0.82（SPY 0.75），期末淨值 4.61（SPY 4.17）。</p>
-        <svg class="op-line-svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
-          <path class="op-line" d="M4,104 C100,96 160,88 220,78 C280,68 320,74 370,58 C420,42 470,30 520,20 C550,14 580,10 596,6" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
+        <svg class="op-line-svg" viewBox="0 0 600 190" aria-hidden="true"><polyline points="8.0,163.1 12.3,165.3 16.5,166.2 20.8,163.3 25.1,163.2 29.3,163.8 33.6,165.6 37.8,165.6 42.1,163.3 46.4,163.2 50.6,162.6 54.9,162.5 59.2,161.1 63.4,161.1 67.7,161.1 71.9,161.7 76.2,160.3 80.5,159.5 84.7,158.8 89.0,157.2 93.3,157.2 97.5,156.7 101.8,156.1 106.0,155.9 110.3,155.0 114.6,154.8 118.8,153.9 123.1,152.9 127.4,151.4 131.6,150.8 135.9,148.1 140.1,150.0 144.4,151.3 148.7,151.1 152.9,149.9 157.2,149.6 161.5,147.8 165.7,146.1 170.0,145.8 174.2,149.5 178.5,148.6 182.8,153.1 187.0,149.4 191.3,147.7 195.6,146.8 199.8,144.6 204.1,148.1 208.4,144.6 212.6,143.7 216.9,144.7 221.1,143.6 225.4,142.4 229.7,140.3 233.9,138.6 238.2,138.6 242.5,143.4 246.7,150.4 251.0,144.2 255.2,141.5 259.5,140.5 263.8,137.0 268.0,132.7 272.3,135.2 276.6,136.8 280.8,130.0 285.1,127.4 289.3,128.1 293.6,126.1 297.9,122.8 302.1,118.7 306.4,118.2 310.7,116.4 314.9,114.3 319.2,111.8 323.4,115.9 327.7,110.0 332.0,110.8 336.2,106.6 340.5,111.5 344.8,114.1 349.0,110.9 353.3,118.7 357.5,118.5 361.8,125.2 366.1,118.4 370.3,121.7 374.6,128.9 378.9,123.1 383.1,118.9 387.4,123.5 391.6,118.8 395.9,120.8 400.2,117.9 404.4,116.6 408.7,116.2 413.0,110.8 417.2,107.9 421.5,109.4 425.8,113.6 430.0,115.5 434.3,107.8 438.5,103.6 442.8,102.1 447.1,97.0 451.3,93.7 455.6,97.9 459.9,92.8 464.1,89.0 468.4,87.7 472.6,85.1 476.9,82.7 481.2,83.7 485.4,76.8 489.7,79.8 494.0,76.5 498.2,78.1 502.5,84.9 506.7,85.9 511.0,78.7 515.3,72.5 519.5,69.6 523.8,66.9 528.1,62.2 532.3,58.9 536.6,58.6 540.8,58.5 545.1,56.4 549.4,57.7 553.6,64.7 557.9,50.5 562.2,42.7 566.4,44.3 570.7,44.2 574.9,40.1 579.2,40.6 583.5,42.0 587.7,46.8 592.0,49.5" fill="none" stroke="#6E6A5E" stroke-width="1.8" stroke-linejoin="round"/><polyline points="8.0,163.5 12.3,165.9 16.5,166.6 20.8,165.1 25.1,165.1 29.3,165.3 33.6,166.7 37.8,166.4 42.1,164.2 46.4,165.3 50.6,165.3 54.9,163.9 59.2,164.3 63.4,165.0 67.7,164.5 71.9,165.0 76.2,164.0 80.5,163.3 84.7,163.6 89.0,162.5 93.3,162.6 97.5,162.3 101.8,161.6 106.0,162.0 110.3,161.2 114.6,161.0 118.8,159.7 123.1,158.3 127.4,157.3 131.6,156.7 135.9,153.6 140.1,154.6 144.4,156.2 148.7,155.9 152.9,154.7 157.2,154.1 161.5,153.3 165.7,152.0 170.0,151.4 174.2,155.9 178.5,153.9 182.8,157.4 187.0,154.7 191.3,153.7 195.6,151.8 199.8,150.0 204.1,152.5 208.4,150.9 212.6,150.2 216.9,148.2 221.1,147.0 225.4,147.2 229.7,146.9 233.9,145.7 238.2,145.1 242.5,149.3 246.7,154.1 251.0,149.1 255.2,146.9 259.5,146.2 263.8,142.6 268.0,136.8 272.3,139.5 276.6,141.1 280.8,135.1 285.1,132.7 289.3,133.7 293.6,132.6 297.9,130.7 302.1,127.4 306.4,124.3 310.7,127.0 314.9,128.3 319.2,125.3 323.4,129.0 327.7,124.9 332.0,126.7 336.2,125.1 340.5,125.1 344.8,124.4 349.0,119.2 353.3,121.1 357.5,117.2 361.8,123.9 366.1,119.1 370.3,119.8 374.6,127.4 378.9,118.7 383.1,115.4 387.4,117.6 391.6,115.8 395.9,118.8 400.2,118.9 404.4,117.2 408.7,116.4 413.0,110.1 417.2,107.0 421.5,108.4 425.8,110.6 430.0,112.6 434.3,107.2 438.5,102.6 442.8,101.8 447.1,96.3 451.3,93.3 455.6,98.6 459.9,92.8 464.1,93.6 468.4,92.5 472.6,90.1 476.9,87.7 481.2,88.9 485.4,79.5 489.7,81.8 494.0,75.6 498.2,78.3 502.5,81.9 506.7,82.9 511.0,79.6 515.3,74.0 519.5,73.2 523.8,71.8 528.1,64.2 532.3,62.5 536.6,65.7 540.8,64.9 545.1,63.8 549.4,52.4 553.6,54.9 557.9,51.2 562.2,45.1 566.4,44.1 570.7,48.3 574.9,38.6 579.2,38.0 583.5,27.2 587.7,35.6 592.0,33.9" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><text x="592" y="18" text-anchor="end" font-size="12" fill="var(--accent)" font-family="JetBrains Mono,monospace">策略 4.61</text><text x="592" y="36" text-anchor="end" font-size="12" fill="#6E6A5E" font-family="JetBrains Mono,monospace">SPY 4.17</text><text x="8" y="186" font-size="11" fill="#6E6A5E" font-family="JetBrains Mono,monospace">2015</text><text x="592" y="186" text-anchor="end" font-size="11" fill="#6E6A5E" font-family="JetBrains Mono,monospace">2026</text></svg>
         <div class="op-figures">
         <div class="op-fig">
           <span class="v">14.29%</span>
@@ -304,7 +296,6 @@ html.op-motion #op-panel{opacity:0;}
     <span class="mode-expanded">展開全部</span>
   </div>
 
-  <h1 class="slogan">用<em>可核驗的數字</em>說話，<br>不是用形容詞說話。</h1>
   <p class="sub">六個量化與數據項目，每條結論都能點開看到對應的具體數字與侷限——包括初版跑輸基準、後來改進的全過程。</p>
 
   <div class="figure-row">
@@ -346,14 +337,14 @@ html.op-motion #op-panel{opacity:0;}
     <article class="project-card reveal" id="project-yhs" data-expanded="false">
       <div class="card-head">
         <span class="card-tag">模擬盤運營中</span>
-        <h3 class="card-title">1. 美股期權模擬交易系統（YHS）</h3>
+        <h3 class="card-title">1. 美股股票與期權量化交易系統（YHS）</h3>
         <p class="card-subtitle">個人項目 · IBKR API · 持續運營中</p>
       </div>
-      <ul class="summary-list"><li>獨立設計並運行 IBKR 美股期權模擬交易系統，制定策略接口與驗收標準；在模擬盤中結合 Gamma 敞口（GEX）、異常期權成交（Flow）與 SPX 盤中走勢、波動幅度篩選期權結構。</li><li>上線首夜連續運行 5,268 個決策週期，零報錯。</li><li>複核兩筆蝶式組合的模擬開倉，按券商成交編號核對六條腿的方向、數量、價格與佣金，四項均相符——但本地賬本的六條成交時間均比券商賬戶記錄早 8 小時，甚至早於對應的交易信號，證據鏈存在待排查的異常，如實標註。</li></ul>
+      <ul class="summary-list"><li>主導需求定義、驗收與模擬盤運行，藉助 AI 搭建基於 IBKR API 與第三方行情的交易系統，覆蓋美股正股、個股期權與 SPX 指數期權，集成行情、信號、策略、委託與記賬模塊；結合 Gamma 敞口（GEX）、異常期權成交（Flow）、波動與新聞情緒篩選機會。</li><li>上線首夜連續運行 5,268 個決策週期，零報錯。</li><li>複核兩筆蝶式組合的模擬開倉，按券商成交編號核對六條腿的方向、數量、價格與佣金，四項均相符——但本地賬本的六條成交時間均比券商賬戶記錄早 8 小時，甚至早於對應的交易信號，證據鏈存在待排查的異常，如實標註。</li></ul>
       <p class="caveat">⚠ 六條腿成交時間異常（早於交易信號 8 小時）尚未排查清楚，這裡如實說明，不代表系統已驗證為完全可靠。</p>
       <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/paper-desk" target="_blank" rel="noopener">github.com/licai666/paper-desk</a></p>
       
-          <ul class="detail-list detail-only"><li>價格快速波動時考慮單腿或方向性價差，盤面相對平穩時結合 GEX（Gamma 敞口）熱力圖評估鐵鷹或蝶式組合。</li><li>參考市場新聞和情緒，手動調整模擬策略的信號規則；用隔夜持倉測試事件風險——遇美國 CPI 等重要數據公佈，程序暫緩開倉；缺少財經日曆時，程序單獨標記數據缺失。</li><li>為 Grok 和 Muse 設計對照任務：隱藏既有策略結論，讓模型獨立讀圖判斷；提供候選交易時，要求模型說明採納、否決或調整倉位的理由；另由程序校驗合約報價和計劃時效。</li><li>公開了一個同架構的框架演示倉庫（示例策略＋合成數據，倉庫名 paper-desk）；真實策略、真實行情與券商連接不公開。</li></ul>
+          <ul class="detail-list detail-only"><li>價格快速波動時考慮單腿或方向性價差，盤面相對平穩時結合 GEX（Gamma 敞口）熱力圖評估鐵鷹或蝶式組合。</li><li>參考市場新聞和情緒，手動調整模擬策略的信號規則；用隔夜持倉測試事件風險——遇美國 CPI 等重要數據公佈，程序暫緩開倉；缺少財經日曆時，程序單獨標記數據缺失。</li><li>為 Grok 和 Muse 設計對照任務：隱藏既有策略結論，讓模型獨立讀圖判斷；提供候選交易時，要求模型說明採納、否決或調整倉位的理由；另由程序校驗合約報價和計劃時效。</li><li>公開了一個同架構的框架演示倉庫（示例策略＋合成數據，倉庫名 paper-desk）；真實策略、真實行情與券商連接不公開。</li><li>开发与复核分工：Claude Code、OpenAI Codex 与 DeepSeek 协作开发、调试与测试策略逻辑和订单执行模块，Kimi 独立离线复审，Grok 辅助盘后复盘；模拟成交与券商记录逐笔核对，信号回放复盘参数、限价与止盈设置。</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
           </div>
@@ -427,128 +418,8 @@ html.op-motion #op-panel{opacity:0;}
 
 <section class="skills-section reveal">
   <h2 class="section-label">技能與證據</h2>
-  <p class="section-hint">點擊任意標籤，查看對應的項目證據與出處。</p>
-  <div class="skill-flow">
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Python</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板塊輪動回測項目（pandas 實現）</li><li>中文影評畢設（特徵工程與模型函數）</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">pandas</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板塊輪動回測項目：與 Backtrader 分別實現回測，定位調倉口徑差異</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">NumPy</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>技能自述中與 pandas 並列，materials 未見獨立項目級展開描述</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Backtrader</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板塊輪動回測項目：與 pandas 互證，145 次月末選股一致但發現口徑差異</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">scikit-learn</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>技能自述列出；中文影評畢設對比樸素貝葉斯 / SVM / K 近鄰三種分類器</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">SQL</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板塊輪動回測項目：用 SQL 和 pandas 交叉驗證缺失或並列數據下的排名</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">SQLite</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板塊輪動回測項目：用 SQLite 跟蹤 11 只美股行業 ETF 的復權日線</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">MySQL</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>財經大數據工程綜合訓練：Python 將採集數據寫入 MySQL 供查詢</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Hadoop（HDFS / MapReduce / YARN）</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>財經大數據工程綜合訓練：三節點 Hadoop 集群，HDFS 存儲 + MapReduce 離線分析</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Linux</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>技能自述列出，materials 未見獨立項目級展開描述</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Python unittest</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板塊輪動回測項目：編寫 4 項自動化測試，覆蓋重複入庫、數據源切換、復權價與日期邊界</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Git</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>技能自述列出，materials 未見獨立項目級展開描述</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">AI 輔助開發</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>YHS 項目：為 Grok 和 Muse 設計對照任務，多 AI 協作開發與互檢；Claude Code、Codex 協作研發、代碼審查與迴歸測試</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">支持向量機 / 樸素貝葉斯 / K 近鄰</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>中文影評畢設：三種分類器對比選型</li><li>R-SVM 論文：R-SVM 特徵篩選與檢測評估</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">特徵選擇</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>R-SVM 論文：R-SVM 特徵篩選</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">MATLAB</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>R-SVM 論文：使用 MATLAB 和 LIBSVM 比較分類器的檢測誤差與訓練時間</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">網頁/數據採集</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>YHS 項目：Discord 信號自動轉發解析</li><li>金融新聞情緒項目：採集財經新聞標題</li><li>中文影評畢設：採集豆瓣影評</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">中文分詞</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>中文影評畢設：jieba 分詞、過濾停用詞</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Java / C</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>課程中使用過，materials 未見獨立項目級證據</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">IELTS 6.0 / 大學英語四級</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>語言能力自陳，不適用項目級證據機制</li></ul>
-      </div>
-    </div></div>
+  <p class="section-hint">按類別分組，每項技能後面跟著它在項目裡的出處。</p>
+  <div class="skill-flow"><div class="skill-group"><h3 class="skill-group-name">編程語言</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">Python</span><span class="skill-ev">板塊輪動回測項目（pandas 實現）；中文影評畢設（特徵工程與模型函數）</span></div><div class="skill-chip"><span class="skill-name">SQL</span><span class="skill-ev">板塊輪動回測項目：用 SQL 和 pandas 交叉驗證缺失或並列數據下的排名</span></div><div class="skill-chip"><span class="skill-name">MATLAB</span><span class="skill-ev">R-SVM 論文：使用 MATLAB 和 LIBSVM 比較分類器的檢測誤差與訓練時間</span></div><div class="skill-chip"><span class="skill-name">Java / C</span><span class="skill-ev">課程中使用過，materials 未見獨立項目級證據</span></div></div></div><div class="skill-group"><h3 class="skill-group-name">數據與機器學習</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">pandas</span><span class="skill-ev">板塊輪動回測項目：與 Backtrader 分別實現回測，定位調倉口徑差異</span></div><div class="skill-chip"><span class="skill-name">NumPy</span><span class="skill-ev">技能自述中與 pandas 並列，materials 未見獨立項目級展開描述</span></div><div class="skill-chip"><span class="skill-name">scikit-learn</span><span class="skill-ev">技能自述列出；中文影評畢設對比樸素貝葉斯 / SVM / K 近鄰三種分類器</span></div><div class="skill-chip"><span class="skill-name">支持向量機 / 樸素貝葉斯 / K 近鄰</span><span class="skill-ev">中文影評畢設：三種分類器對比選型；R-SVM 論文：R-SVM 特徵篩選與檢測評估</span></div><div class="skill-chip"><span class="skill-name">特徵選擇</span><span class="skill-ev">R-SVM 論文：R-SVM 特徵篩選</span></div><div class="skill-chip"><span class="skill-name">網頁/數據採集</span><span class="skill-ev">YHS 項目：Discord 信號自動轉發解析；金融新聞情緒項目：採集財經新聞標題；中文影評畢設：採集豆瓣影評</span></div><div class="skill-chip"><span class="skill-name">中文分詞</span><span class="skill-ev">中文影評畢設：jieba 分詞、過濾停用詞</span></div></div></div><div class="skill-group"><h3 class="skill-group-name">量化研究</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">Backtrader</span><span class="skill-ev">板塊輪動回測項目：與 pandas 互證，145 次月末選股一致但發現口徑差異</span></div><div class="skill-chip"><span class="skill-name">IBKR API</span><span class="skill-ev">YHS 項目：IBKR API 接行情與模擬下單，期權鏈 OPRA 與指數 Cboe 行情訂閱</span></div><div class="skill-chip"><span class="skill-name">因子研究</span><span class="skill-ev">金融新闻情绪项目：词典法情绪评分与行业聚合，对照纯动量排名</span></div></div></div><div class="skill-group"><h3 class="skill-group-name">數據庫與工程</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">SQLite</span><span class="skill-ev">板塊輪動回測項目：用 SQLite 跟蹤 11 只美股行業 ETF 的復權日線</span></div><div class="skill-chip"><span class="skill-name">MySQL</span><span class="skill-ev">財經大數據工程綜合訓練：Python 將採集數據寫入 MySQL 供查詢</span></div><div class="skill-chip"><span class="skill-name">Hadoop（HDFS / MapReduce / YARN）</span><span class="skill-ev">財經大數據工程綜合訓練：三節點 Hadoop 集群，HDFS 存儲 + MapReduce 離線分析</span></div><div class="skill-chip"><span class="skill-name">Linux</span><span class="skill-ev">技能自述列出，materials 未見獨立項目級展開描述</span></div><div class="skill-chip"><span class="skill-name">Python unittest</span><span class="skill-ev">板塊輪動回測項目：編寫 4 項自動化測試，覆蓋重複入庫、數據源切換、復權價與日期邊界</span></div><div class="skill-chip"><span class="skill-name">Git</span><span class="skill-ev">技能自述列出，materials 未見獨立項目級展開描述</span></div></div></div><div class="skill-group"><h3 class="skill-group-name">AI 研發與測試</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">AI 輔助開發</span><span class="skill-ev">YHS 项目：Claude Code、Codex、DeepSeek 協作開發與測試，Kimi 獨立離線複審，Grok 盤後覆盤；為 Grok 和 Muse 設計對照任務，多 AI 互檢；代碼審查與迴歸測試</span></div></div></div><div class="skill-group"><h3 class="skill-group-name">語言</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">IELTS 6.0</span><span class="skill-ev">語言能力自陳，不適用項目級證據機制</span></div></div></div></div>
 </section>
 
 <section class="timeline-section">
@@ -556,8 +427,8 @@ html.op-motion #op-panel{opacity:0;}
   <div class="timeline-list">
     <div class="timeline-item reveal">
       <h4 class="timeline-org">湖南財政經濟學院</h4>
-      <p class="timeline-role">數據科學與大數據技術 · 理學學士</p>
-      <p class="timeline-note">重要課程：算法設計與分析、Python 金融大數據分析、數據可視化、數據庫原理</p>
+      <p class="timeline-role">數據科學與大數據技術 · 工學學士</p>
+      <p class="timeline-note">重要课程：算法設計與分析、Python 金融大數據分析、Python 語言程序設計、離散數學、數據庫原理、數據分析與挖掘</p>
     </div>
     <div class="timeline-item reveal">
       <h4 class="timeline-org">本科期間項目與科研</h4>
@@ -571,7 +442,7 @@ html.op-motion #op-panel{opacity:0;}
     </div>
     <div class="timeline-item reveal">
       <h4 class="timeline-org">碩士階段項目</h4>
-      <p class="timeline-role">美股行業板塊跟蹤與輪動回測 · 金融新聞情緒與行業輪動 · 美股期權模擬交易系統（YHS，持續運營中）</p>
+      <p class="timeline-role">美股行業板塊跟蹤與輪動回測 · 金融新闻情绪与行业轮动 · 美股股票與期權量化交易系統（YHS，持續運營中）</p>
       
     </div></div>
 </section>
@@ -582,6 +453,7 @@ html.op-motion #op-panel{opacity:0;}
     <span>github.com/licai666</span>
   </div>
   <p class="footer-ai-note">本頁所有量化數字均來自真實回測與運行數據。</p>
+  <p class="footer-meta">更新於 2026 年 12 月 · <a href="#">返回頂部</a></p>
 </footer>
 
 <div class="ai-fab" data-action="toggle-ai-panel">
@@ -663,18 +535,18 @@ html.op-motion #op-panel{opacity:0;}
 {k:["數據來源", "數據哪來", "數據從哪", "從哪", "哪來的", "行情來源", "數據源"], a:"輪動與數據庫用的是公開行情數據（2014-2026 復權日線）；YHS 的行情與期權鏈來自 IBKR 訂閱數據。"},
 {k:["backtrader", "復刻"], a:"回測引擎用 Backtrader 獨立復刻互證（復刻的是初版規則）：145 次調倉選股逐次一致，證明 pandas 版回測無誤；淨值差異來自調倉時點口徑。"},
 {k:["調倉", "選股", "規則", "動量", "窗口", "etf", "行業"], a:"現行規則是雙動量：把過去 63 個交易日與 252 個交易日漲幅取平均排名，每月末選前三名行業 ETF 等權持有，2015-2026 共調倉 139 次。初版是單一 126 日動量，已被雙動量取代。"},
-{k:["期權", "yhs", "交易系統", "系統", "模擬盤", "模擬交易", "greeks", "gamma", "波動率"], a:"YHS 是 IBKR 美股期權模擬交易系統（模擬盤，非實盤）：結合 Gamma 敞口（GEX）、異常期權成交（Flow）篩選單腿、價差、鐵鷹等結構；上線首夜運行 5,268 個決策週期、零報錯。"},
+{k:["期權", "yhs", "交易系統", "系統", "模擬盤", "模擬交易", "greeks", "gamma", "波動率"], a:"YHS 是美股股票與期權量化交易系統（模擬盤，非實盤）：通過 IBKR API 與第三方行情，覆蓋正股、個股期權與 SPX 指數期權；結合 Gamma 敞口（GEX）、異常期權成交（Flow）、波動與新聞情緒篩選單腿、價差、鐵鷹、蝶式等結構；上線首夜運行 5,268 個決策週期、零報錯。"},
 {k:["ibkr", "盈透", "券商", "下單", "api"], a:"YHS 通過 IBKR API 接行情與下單（模擬賬戶），期權鏈行情來自 OPRA 訂閱，指數行情來自 Cboe 訂閱。"},
 {k:["最難", "成就感", "最滿意", "代表作", "代表性", "最有代表", "挑戰", "難點"], a:"最有代表性的是 YHS：把行情、信號、下單、記賬、對賬串成閉環，還要保證不重複下單、不記錯賬。它已在模擬盤真實運行，細節見頁面第一個項目。"},
 {k:["情緒", "新聞", "輿情", "因子", "詞典", "打分"], a:"新聞情緒是輪動回測的延伸實驗：416 條真實財經新聞標題、詞典法評分；8 個調倉月裡 5 個月的選股名單因此變化。樣本僅 8 個月，只作管道演示。"},
 {k:["論文", "r-svm", "rsvm", "發表", "期刊"], a:"會議論文第二作者：Research on Phishing Website Detection Based on R-SVM Algorithm，JPCS 1757 (2021) 012058（EI 收錄）。題目是釣魚網頁檢測，實驗數據為 KDD99 數據集。"},
 {k:["畢設", "畢業設計", "影評", "豆瓣", "情感分析", "文本分類"], a:"本科畢設：豆瓣 89.8 萬條影評做 1-5 星分類，多項式樸素貝葉斯準確率 91.32%，為對比模型中最好。"},
 {k:["matlab", "java", "c語言"], a:"主力語言是 Python；MATLAB 用於 R-SVM 論文實驗，Java、C 是本科課程語言。"},
-{k:["技能", "會什麼", "技術棧", "python", "sql", "編程", "skills"], a:"主要技能：Python、SQL、pandas、NumPy、Backtrader、scikit-learn、SQLite/MySQL、Hadoop、Git、Linux；量化方面用過 IBKR API。頁面“技能與證據”一節有逐項出處。"},
+{k:["技能", "會什麼", "技術棧", "python", "sql", "編程", "skills"], a:"主要技能：Python、SQL、pandas、NumPy、Backtrader、scikit-learn、SQLite/MySQL、Hadoop、Git、Linux；量化方面用過 IBKR API；AI 工具方面用 Claude Code、OpenAI Codex、DeepSeek、Kimi、Grok 做多模型協作開發與複審。頁面“技能與證據”一節有逐項出處。"},
 {k:["數學", "概率", "統計", "隨機過程", "建模", "背景"], a:"數學與統計背景：本科數據科學專業，碩士在修概率論與隨機過程、數學金融、定量分析方法，衍生品定價與隨機模型是本學期重點。"},
 {k:["課程", "學過什麼", "上過"], a:"本學期五門課：Python for Data Science、Derivatives（金融衍生品）、數學金融、定量分析方法、概率論與隨機過程。"},
 {k:["gpa", "績點", "成績", "排名"], a:"本科 GPA 84.16/100，專業前 15%。"},
-{k:["學校", "教育", "碩士", "本科", "專業", "大學", "university", "major"], a:"碩士：北師香港浸會大學（BNBU）數據科學（量化金融與風險管理專修）在讀；本科：湖南財政經濟學院數據科學與大數據技術（理學學士），專業前 15%。"},
+{k:["學校", "教育", "碩士", "本科", "專業", "大學", "university", "major"], a:"碩士：北師香港浸會大學（BNBU）數據科學（量化金融與風險管理專修）在讀；本科：湖南財政經濟學院數據科學與大數據技術（工學學士），專業前 15%。"},
 {k:["211", "985", "雙一流"], a:"本科和碩士都不是 985/211，簡歷如實寫。替代證據是三個完整交付的項目、一篇 EI 論文和兩次省級競賽獎——代碼都在 GitHub 上可查。"},
 {k:["英語", "雅思", "ielts", "語言", "四級", "英文"], a:"IELTS 6.0，大學英語四級；BNBU 是全英文授課環境，日常讀英文文檔與論文。"},
 {k:["cfa", "frm", "證書"], a:"目前沒有 CFA/FRM 證書，正在評估報考安排。這份簡歷的賣點是項目和代碼，不是證書。"},

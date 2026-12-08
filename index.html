@@ -11,7 +11,7 @@
 :root{
   --paper:#FDFAF1; --band:#F7F2E7; --band-deep:#F3EDDD;
   --ink:#23211C; --body:#454139; --accent:#BC5633;
-  --positive:#38714A; --benchmark:#96958F;
+  --positive:#38714A; --benchmark:#6E6A5E;
   --radius-card:12px; --radius-pill:999px; --radius-tag:8px;
   --shadow-1: 0 1px 2px rgba(35,33,28,.06);
 }
@@ -84,7 +84,7 @@ p.sub{font-size:18px; max-width:620px; margin:0 0 40px;}
 .projects-section, .skills-section, .timeline-section{
   max-width:1120px; margin:0 auto; padding:40px 48px;
 }
-.project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+.project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px; align-items:start;}
 .project-card{
   background:var(--band); border-radius:var(--radius-card); padding:28px;
   box-shadow:var(--shadow-1); display:flex; flex-direction:column; gap:12px;
@@ -126,27 +126,19 @@ body[data-mode="expanded"] .project-card[data-expanded="true"] .detail-only,
 body[data-mode="expanded"] .project-card .btn-expand{display:none;}
 .project-card[data-expanded="true"] .btn-expand{display:none;}
 
+.skill-group{margin-bottom:26px;}
+.skill-group-name{font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:600; color:var(--accent); letter-spacing:.06em; margin:0 0 12px;}
 .skill-flow{display:flex; flex-wrap:wrap; gap:10px;}
-.skill-pill{display:flex; flex-direction:column; align-items:flex-start;}
-.skill-tag{
-  font-family:"JetBrains Mono",monospace; font-size:13px; background:var(--band);
-  border:1px solid rgba(35,33,28,.14); border-radius:var(--radius-tag);
-  padding:8px 14px; cursor:pointer; color:var(--ink);
-}
-.skill-pill[data-open="true"] .skill-tag{border-color:var(--accent); font-weight:600;}
-.skill-pill[data-open="true"] .skill-evidence{max-height:260px; opacity:1;}
-.skill-evidence{
-  margin-top:8px; font-size:13px; background:var(--band-deep);
-  border-radius:var(--radius-tag); padding:10px 14px; max-width:420px;
-}
-.skill-evidence ul{margin:0; padding-left:1.1em;}
-.skill-tag{transition:transform .25s cubic-bezier(.22,1,.36,1), border-color .25s cubic-bezier(.22,1,.36,1);}
-.skill-tag:active{transform:scale(.97);}
+.skill-chip{display:flex; flex-direction:column; gap:3px; background:var(--band); border:1px solid rgba(35,33,28,.12); border-radius:12px; padding:10px 14px; max-width:350px;}
+.skill-name{font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:600; color:var(--ink);}
+.skill-ev{font-size:12px; line-height:1.55; color:var(--body);}
 
 .timeline-list{display:flex; flex-direction:column; gap:20px; border-left:2px solid rgba(35,33,28,.12); padding-left:24px;}
 .timeline-org{font-size:17px;}
-.timeline-role{margin:4px 0; font-size:15px;}
-.timeline-note{font-size:13px; color:var(--benchmark); margin:0;}
+.timeline-item{position:relative;}
+.timeline-item::before{content:""; position:absolute; left:-28px; top:7px; width:9px; height:9px; border-radius:50%; background:var(--accent);}
+.timeline-role{margin:4px 0; font-size:15px; text-wrap:pretty;}
+.timeline-note{font-size:13px; color:var(--benchmark); margin:0; text-wrap:pretty;}
 
 footer.site-footer{
   max-width:1120px; margin:0 auto; padding:32px 48px 56px;
@@ -154,6 +146,8 @@ footer.site-footer{
 }
 .footer-contact{display:flex; gap:20px; font-family:"JetBrains Mono",monospace; font-size:13px; color:var(--body); margin-bottom:10px;}
 .footer-ai-note{font-size:12px; color:var(--benchmark); max-width:720px; margin:0;}
+.footer-meta{font-size:12px; color:var(--benchmark); margin:14px 0 0;}
+.footer-meta a{color:var(--body);}
 
 .ai-fab{
   position:fixed; right:28px; bottom:28px; background:var(--ink); color:var(--paper);
@@ -257,9 +251,7 @@ html.op-motion #op-panel{opacity:0;}
       <div class="op-dash">
         <div class="op-eb2"><span>美股行业板块跟踪与轮动回测</span><span>Python · SQLite · Backtrader</span></div>
         <p class="op-sub">年化收益 14.29%（SPY 13.30%），最大回撤 -31.0%（SPY -33.7%），夏普比率 0.82（SPY 0.75），期末净值 4.61（SPY 4.17）。</p>
-        <svg class="op-line-svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
-          <path class="op-line" d="M4,104 C100,96 160,88 220,78 C280,68 320,74 370,58 C420,42 470,30 520,20 C550,14 580,10 596,6" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
+        <svg class="op-line-svg" viewBox="0 0 600 190" aria-hidden="true"><polyline points="8.0,163.1 12.3,165.3 16.5,166.2 20.8,163.3 25.1,163.2 29.3,163.8 33.6,165.6 37.8,165.6 42.1,163.3 46.4,163.2 50.6,162.6 54.9,162.5 59.2,161.1 63.4,161.1 67.7,161.1 71.9,161.7 76.2,160.3 80.5,159.5 84.7,158.8 89.0,157.2 93.3,157.2 97.5,156.7 101.8,156.1 106.0,155.9 110.3,155.0 114.6,154.8 118.8,153.9 123.1,152.9 127.4,151.4 131.6,150.8 135.9,148.1 140.1,150.0 144.4,151.3 148.7,151.1 152.9,149.9 157.2,149.6 161.5,147.8 165.7,146.1 170.0,145.8 174.2,149.5 178.5,148.6 182.8,153.1 187.0,149.4 191.3,147.7 195.6,146.8 199.8,144.6 204.1,148.1 208.4,144.6 212.6,143.7 216.9,144.7 221.1,143.6 225.4,142.4 229.7,140.3 233.9,138.6 238.2,138.6 242.5,143.4 246.7,150.4 251.0,144.2 255.2,141.5 259.5,140.5 263.8,137.0 268.0,132.7 272.3,135.2 276.6,136.8 280.8,130.0 285.1,127.4 289.3,128.1 293.6,126.1 297.9,122.8 302.1,118.7 306.4,118.2 310.7,116.4 314.9,114.3 319.2,111.8 323.4,115.9 327.7,110.0 332.0,110.8 336.2,106.6 340.5,111.5 344.8,114.1 349.0,110.9 353.3,118.7 357.5,118.5 361.8,125.2 366.1,118.4 370.3,121.7 374.6,128.9 378.9,123.1 383.1,118.9 387.4,123.5 391.6,118.8 395.9,120.8 400.2,117.9 404.4,116.6 408.7,116.2 413.0,110.8 417.2,107.9 421.5,109.4 425.8,113.6 430.0,115.5 434.3,107.8 438.5,103.6 442.8,102.1 447.1,97.0 451.3,93.7 455.6,97.9 459.9,92.8 464.1,89.0 468.4,87.7 472.6,85.1 476.9,82.7 481.2,83.7 485.4,76.8 489.7,79.8 494.0,76.5 498.2,78.1 502.5,84.9 506.7,85.9 511.0,78.7 515.3,72.5 519.5,69.6 523.8,66.9 528.1,62.2 532.3,58.9 536.6,58.6 540.8,58.5 545.1,56.4 549.4,57.7 553.6,64.7 557.9,50.5 562.2,42.7 566.4,44.3 570.7,44.2 574.9,40.1 579.2,40.6 583.5,42.0 587.7,46.8 592.0,49.5" fill="none" stroke="#6E6A5E" stroke-width="1.8" stroke-linejoin="round"/><polyline points="8.0,163.5 12.3,165.9 16.5,166.6 20.8,165.1 25.1,165.1 29.3,165.3 33.6,166.7 37.8,166.4 42.1,164.2 46.4,165.3 50.6,165.3 54.9,163.9 59.2,164.3 63.4,165.0 67.7,164.5 71.9,165.0 76.2,164.0 80.5,163.3 84.7,163.6 89.0,162.5 93.3,162.6 97.5,162.3 101.8,161.6 106.0,162.0 110.3,161.2 114.6,161.0 118.8,159.7 123.1,158.3 127.4,157.3 131.6,156.7 135.9,153.6 140.1,154.6 144.4,156.2 148.7,155.9 152.9,154.7 157.2,154.1 161.5,153.3 165.7,152.0 170.0,151.4 174.2,155.9 178.5,153.9 182.8,157.4 187.0,154.7 191.3,153.7 195.6,151.8 199.8,150.0 204.1,152.5 208.4,150.9 212.6,150.2 216.9,148.2 221.1,147.0 225.4,147.2 229.7,146.9 233.9,145.7 238.2,145.1 242.5,149.3 246.7,154.1 251.0,149.1 255.2,146.9 259.5,146.2 263.8,142.6 268.0,136.8 272.3,139.5 276.6,141.1 280.8,135.1 285.1,132.7 289.3,133.7 293.6,132.6 297.9,130.7 302.1,127.4 306.4,124.3 310.7,127.0 314.9,128.3 319.2,125.3 323.4,129.0 327.7,124.9 332.0,126.7 336.2,125.1 340.5,125.1 344.8,124.4 349.0,119.2 353.3,121.1 357.5,117.2 361.8,123.9 366.1,119.1 370.3,119.8 374.6,127.4 378.9,118.7 383.1,115.4 387.4,117.6 391.6,115.8 395.9,118.8 400.2,118.9 404.4,117.2 408.7,116.4 413.0,110.1 417.2,107.0 421.5,108.4 425.8,110.6 430.0,112.6 434.3,107.2 438.5,102.6 442.8,101.8 447.1,96.3 451.3,93.3 455.6,98.6 459.9,92.8 464.1,93.6 468.4,92.5 472.6,90.1 476.9,87.7 481.2,88.9 485.4,79.5 489.7,81.8 494.0,75.6 498.2,78.3 502.5,81.9 506.7,82.9 511.0,79.6 515.3,74.0 519.5,73.2 523.8,71.8 528.1,64.2 532.3,62.5 536.6,65.7 540.8,64.9 545.1,63.8 549.4,52.4 553.6,54.9 557.9,51.2 562.2,45.1 566.4,44.1 570.7,48.3 574.9,38.6 579.2,38.0 583.5,27.2 587.7,35.6 592.0,33.9" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/><text x="592" y="18" text-anchor="end" font-size="12" fill="var(--accent)" font-family="JetBrains Mono,monospace">策略 4.61</text><text x="592" y="36" text-anchor="end" font-size="12" fill="#6E6A5E" font-family="JetBrains Mono,monospace">SPY 4.17</text><text x="8" y="186" font-size="11" fill="#6E6A5E" font-family="JetBrains Mono,monospace">2015</text><text x="592" y="186" text-anchor="end" font-size="11" fill="#6E6A5E" font-family="JetBrains Mono,monospace">2026</text></svg>
         <div class="op-figures">
         <div class="op-fig">
           <span class="v">14.29%</span>
@@ -304,7 +296,6 @@ html.op-motion #op-panel{opacity:0;}
     <span class="mode-expanded">展开全部</span>
   </div>
 
-  <h1 class="slogan">用<em>可核验的数字</em>说话，<br>不是用形容词说话。</h1>
   <p class="sub">六个量化与数据项目，每条结论都能点开看到对应的具体数字与局限——包括初版跑输基准、后来改进的全过程。</p>
 
   <div class="figure-row">
@@ -346,14 +337,14 @@ html.op-motion #op-panel{opacity:0;}
     <article class="project-card reveal" id="project-yhs" data-expanded="false">
       <div class="card-head">
         <span class="card-tag">模拟盘运营中</span>
-        <h3 class="card-title">1. 美股期权模拟交易系统（YHS）</h3>
+        <h3 class="card-title">1. 美股股票与期权量化交易系统（YHS）</h3>
         <p class="card-subtitle">个人项目 · IBKR API · 持续运营中</p>
       </div>
-      <ul class="summary-list"><li>独立设计并运行 IBKR 美股期权模拟交易系统，制定策略接口与验收标准；在模拟盘中结合 Gamma 敞口（GEX）、异常期权成交（Flow）与 SPX 盘中走势、波动幅度筛选期权结构。</li><li>上线首夜连续运行 5,268 个决策周期，零报错。</li><li>复核两笔蝶式组合的模拟开仓，按券商成交编号核对六条腿的方向、数量、价格与佣金，四项均相符——但本地账本的六条成交时间均比券商账户记录早 8 小时，甚至早于对应的交易信号，证据链存在待排查的异常，如实标注。</li></ul>
+      <ul class="summary-list"><li>主导需求定义、验收与模拟盘运行，借助 AI 搭建基于 IBKR API 与第三方行情的交易系统，覆盖美股正股、个股期权与 SPX 指数期权，集成行情、信号、策略、委托与记账模块；结合 Gamma 敞口（GEX）、异常期权成交（Flow）、波动与新闻情绪筛选机会。</li><li>上线首夜连续运行 5,268 个决策周期，零报错。</li><li>复核两笔蝶式组合的模拟开仓，按券商成交编号核对六条腿的方向、数量、价格与佣金，四项均相符——但本地账本的六条成交时间均比券商账户记录早 8 小时，甚至早于对应的交易信号，证据链存在待排查的异常，如实标注。</li></ul>
       <p class="caveat">⚠ 六条腿成交时间异常（早于交易信号 8 小时）尚未排查清楚，这里如实说明，不代表系统已验证为完全可靠。</p>
       <p class="repo-link">代码仓库：<a href="https://github.com/licai666/paper-desk" target="_blank" rel="noopener">github.com/licai666/paper-desk</a></p>
       
-          <ul class="detail-list detail-only"><li>价格快速波动时考虑单腿或方向性价差，盘面相对平稳时结合 GEX（Gamma 敞口）热力图评估铁鹰或蝶式组合。</li><li>参考市场新闻和情绪，手动调整模拟策略的信号规则；用隔夜持仓测试事件风险——遇美国 CPI 等重要数据公布，程序暂缓开仓；缺少财经日历时，程序单独标记数据缺失。</li><li>为 Grok 和 Muse 设计对照任务：隐藏既有策略结论，让模型独立读图判断；提供候选交易时，要求模型说明采纳、否决或调整仓位的理由；另由程序校验合约报价和计划时效。</li><li>公开了一个同架构的框架演示仓库（示例策略＋合成数据，仓库名 paper-desk）；真实策略、真实行情与券商连接不公开。</li></ul>
+          <ul class="detail-list detail-only"><li>价格快速波动时考虑单腿或方向性价差，盘面相对平稳时结合 GEX（Gamma 敞口）热力图评估铁鹰或蝶式组合。</li><li>参考市场新闻和情绪，手动调整模拟策略的信号规则；用隔夜持仓测试事件风险——遇美国 CPI 等重要数据公布，程序暂缓开仓；缺少财经日历时，程序单独标记数据缺失。</li><li>为 Grok 和 Muse 设计对照任务：隐藏既有策略结论，让模型独立读图判断；提供候选交易时，要求模型说明采纳、否决或调整仓位的理由；另由程序校验合约报价和计划时效。</li><li>公开了一个同架构的框架演示仓库（示例策略＋合成数据，仓库名 paper-desk）；真实策略、真实行情与券商连接不公开。</li><li>开发与复核分工：Claude Code、OpenAI Codex 与 DeepSeek 协作开发、调试与测试策略逻辑和订单执行模块，Kimi 独立离线复审，Grok 辅助盘后复盘；模拟成交与券商记录逐笔核对，信号回放复盘参数、限价与止盈设置。</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
           </div>
@@ -427,128 +418,8 @@ html.op-motion #op-panel{opacity:0;}
 
 <section class="skills-section reveal">
   <h2 class="section-label">技能与证据</h2>
-  <p class="section-hint">点击任意标签，查看对应的项目证据与出处。</p>
-  <div class="skill-flow">
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Python</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板块轮动回测项目（pandas 实现）</li><li>中文影评毕设（特征工程与模型函数）</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">pandas</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板块轮动回测项目：与 Backtrader 分别实现回测，定位调仓口径差异</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">NumPy</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>技能自述中与 pandas 并列，materials 未见独立项目级展开描述</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Backtrader</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板块轮动回测项目：与 pandas 互证，145 次月末选股一致但发现口径差异</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">scikit-learn</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>技能自述列出；中文影评毕设对比朴素贝叶斯 / SVM / K 近邻三种分类器</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">SQL</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板块轮动回测项目：用 SQL 和 pandas 交叉验证缺失或并列数据下的排名</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">SQLite</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板块轮动回测项目：用 SQLite 跟踪 11 只美股行业 ETF 的复权日线</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">MySQL</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>财经大数据工程综合训练：Python 将采集数据写入 MySQL 供查询</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Hadoop（HDFS / MapReduce / YARN）</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>财经大数据工程综合训练：三节点 Hadoop 集群，HDFS 存储 + MapReduce 离线分析</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Linux</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>技能自述列出，materials 未见独立项目级展开描述</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Python unittest</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>板块轮动回测项目：编写 4 项自动化测试，覆盖重复入库、数据源切换、复权价与日期边界</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Git</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>技能自述列出，materials 未见独立项目级展开描述</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">AI 辅助开发</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>YHS 项目：为 Grok 和 Muse 设计对照任务，多 AI 协作开发与互检；Claude Code、Codex 协作研发、代码审查与回归测试</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">支持向量机 / 朴素贝叶斯 / K 近邻</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>中文影评毕设：三种分类器对比选型</li><li>R-SVM 论文：R-SVM 特征筛选与检测评估</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">特征选择</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>R-SVM 论文：R-SVM 特征筛选</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">MATLAB</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>R-SVM 论文：使用 MATLAB 和 LIBSVM 比较分类器的检测误差与训练时间</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">网页/数据采集</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>YHS 项目：Discord 信号自动转发解析</li><li>金融新闻情绪项目：采集财经新闻标题</li><li>中文影评毕设：采集豆瓣影评</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">中文分词</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>中文影评毕设：jieba 分词、过滤停用词</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">Java / C</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>课程中使用过，materials 未见独立项目级证据</li></ul>
-      </div>
-    </div>
-    <div class="skill-pill" data-open="false">
-      <button type="button" class="skill-tag" data-action="toggle-skill">IELTS 6.0 / 大学英语四级</button>
-      <div class="skill-evidence detail-only">
-        <ul><li>语言能力自陈，不适用项目级证据机制</li></ul>
-      </div>
-    </div></div>
+  <p class="section-hint">按类别分组，每项技能后面跟着它在项目里的出处。</p>
+  <div class="skill-flow"><div class="skill-group"><h3 class="skill-group-name">编程语言</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">Python</span><span class="skill-ev">板块轮动回测项目（pandas 实现）；中文影评毕设（特征工程与模型函数）</span></div><div class="skill-chip"><span class="skill-name">SQL</span><span class="skill-ev">板块轮动回测项目：用 SQL 和 pandas 交叉验证缺失或并列数据下的排名</span></div><div class="skill-chip"><span class="skill-name">MATLAB</span><span class="skill-ev">R-SVM 论文：使用 MATLAB 和 LIBSVM 比较分类器的检测误差与训练时间</span></div><div class="skill-chip"><span class="skill-name">Java / C</span><span class="skill-ev">课程中使用过，materials 未见独立项目级证据</span></div></div></div><div class="skill-group"><h3 class="skill-group-name">数据与机器学习</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">pandas</span><span class="skill-ev">板块轮动回测项目：与 Backtrader 分别实现回测，定位调仓口径差异</span></div><div class="skill-chip"><span class="skill-name">NumPy</span><span class="skill-ev">技能自述中与 pandas 并列，materials 未见独立项目级展开描述</span></div><div class="skill-chip"><span class="skill-name">scikit-learn</span><span class="skill-ev">技能自述列出；中文影评毕设对比朴素贝叶斯 / SVM / K 近邻三种分类器</span></div><div class="skill-chip"><span class="skill-name">支持向量机 / 朴素贝叶斯 / K 近邻</span><span class="skill-ev">中文影评毕设：三种分类器对比选型；R-SVM 论文：R-SVM 特征筛选与检测评估</span></div><div class="skill-chip"><span class="skill-name">特征选择</span><span class="skill-ev">R-SVM 论文：R-SVM 特征筛选</span></div><div class="skill-chip"><span class="skill-name">网页/数据采集</span><span class="skill-ev">YHS 项目：Discord 信号自动转发解析；金融新闻情绪项目：采集财经新闻标题；中文影评毕设：采集豆瓣影评</span></div><div class="skill-chip"><span class="skill-name">中文分词</span><span class="skill-ev">中文影评毕设：jieba 分词、过滤停用词</span></div></div></div><div class="skill-group"><h3 class="skill-group-name">量化研究</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">Backtrader</span><span class="skill-ev">板块轮动回测项目：与 pandas 互证，145 次月末选股一致但发现口径差异</span></div><div class="skill-chip"><span class="skill-name">IBKR API</span><span class="skill-ev">YHS 项目：IBKR API 接行情与模拟下单，期权链 OPRA 与指数 Cboe 行情订阅</span></div><div class="skill-chip"><span class="skill-name">因子研究</span><span class="skill-ev">金融新闻情绪项目：词典法情绪评分与行业聚合，对照纯动量排名</span></div></div></div><div class="skill-group"><h3 class="skill-group-name">数据库与工程</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">SQLite</span><span class="skill-ev">板块轮动回测项目：用 SQLite 跟踪 11 只美股行业 ETF 的复权日线</span></div><div class="skill-chip"><span class="skill-name">MySQL</span><span class="skill-ev">财经大数据工程综合训练：Python 将采集数据写入 MySQL 供查询</span></div><div class="skill-chip"><span class="skill-name">Hadoop（HDFS / MapReduce / YARN）</span><span class="skill-ev">财经大数据工程综合训练：三节点 Hadoop 集群，HDFS 存储 + MapReduce 离线分析</span></div><div class="skill-chip"><span class="skill-name">Linux</span><span class="skill-ev">技能自述列出，materials 未见独立项目级展开描述</span></div><div class="skill-chip"><span class="skill-name">Python unittest</span><span class="skill-ev">板块轮动回测项目：编写 4 项自动化测试，覆盖重复入库、数据源切换、复权价与日期边界</span></div><div class="skill-chip"><span class="skill-name">Git</span><span class="skill-ev">技能自述列出，materials 未见独立项目级展开描述</span></div></div></div><div class="skill-group"><h3 class="skill-group-name">AI 研发与测试</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">AI 辅助开发</span><span class="skill-ev">YHS 项目：Claude Code、Codex、DeepSeek 协作开发与测试，Kimi 独立离线复审，Grok 盘后复盘；为 Grok 和 Muse 设计对照任务，多 AI 互检；代码审查与回归测试</span></div></div></div><div class="skill-group"><h3 class="skill-group-name">语言</h3><div class="skill-flow"><div class="skill-chip"><span class="skill-name">IELTS 6.0</span><span class="skill-ev">语言能力自陈，不适用项目级证据机制</span></div></div></div></div>
 </section>
 
 <section class="timeline-section">
@@ -556,8 +427,8 @@ html.op-motion #op-panel{opacity:0;}
   <div class="timeline-list">
     <div class="timeline-item reveal">
       <h4 class="timeline-org">湖南财政经济学院</h4>
-      <p class="timeline-role">数据科学与大数据技术 · 理学学士</p>
-      <p class="timeline-note">重要课程：算法设计与分析、Python 金融大数据分析、数据可视化、数据库原理</p>
+      <p class="timeline-role">数据科学与大数据技术 · 工学学士</p>
+      <p class="timeline-note">重要课程：算法设计与分析、Python 金融大数据分析、Python 语言程序设计、离散数学、数据库原理、数据分析与挖掘</p>
     </div>
     <div class="timeline-item reveal">
       <h4 class="timeline-org">本科期间项目与科研</h4>
@@ -571,7 +442,7 @@ html.op-motion #op-panel{opacity:0;}
     </div>
     <div class="timeline-item reveal">
       <h4 class="timeline-org">硕士阶段项目</h4>
-      <p class="timeline-role">美股行业板块跟踪与轮动回测 · 金融新闻情绪与行业轮动 · 美股期权模拟交易系统（YHS，持续运营中）</p>
+      <p class="timeline-role">美股行业板块跟踪与轮动回测 · 金融新闻情绪与行业轮动 · 美股股票与期权量化交易系统（YHS，持续运营中）</p>
       
     </div></div>
 </section>
@@ -582,6 +453,7 @@ html.op-motion #op-panel{opacity:0;}
     <span>github.com/licai666</span>
   </div>
   <p class="footer-ai-note">本页所有量化数字均来自真实回测与运行数据。</p>
+  <p class="footer-meta">更新于 2026 年 12 月 · <a href="#">返回顶部</a></p>
 </footer>
 
 <div class="ai-fab" data-action="toggle-ai-panel">
@@ -663,18 +535,18 @@ html.op-motion #op-panel{opacity:0;}
     {k:['数据来源','数据哪来','数据从哪','从哪','哪来的','行情来源','数据源'], a:'轮动与数据库用的是公开行情数据（2014-2026 复权日线）；YHS 的行情与期权链来自 IBKR 订阅数据。'},
     {k:['backtrader','复刻'], a:'回测引擎用 Backtrader 独立复刻互证（复刻的是初版规则）：145 次调仓选股逐次一致，证明 pandas 版回测无误；净值差异来自调仓时点口径。'},
     {k:['调仓','选股','规则','动量','窗口','etf','行业'], a:'现行规则是双动量：把过去 63 个交易日与 252 个交易日涨幅取平均排名，每月末选前三名行业 ETF 等权持有，2015-2026 共调仓 139 次。初版是单一 126 日动量，已被双动量取代。'},
-    {k:['期权','yhs','交易系统','系统','模拟盘','模拟交易','greeks','gamma','波动率'], a:'YHS 是 IBKR 美股期权模拟交易系统（模拟盘，非实盘）：结合 Gamma 敞口（GEX）、异常期权成交（Flow）筛选单腿、价差、铁鹰等结构；上线首夜运行 5,268 个决策周期、零报错。'},
+    {k:['期权','yhs','交易系统','系统','模拟盘','模拟交易','greeks','gamma','波动率'], a:'YHS 是美股股票与期权量化交易系统（模拟盘，非实盘）：通过 IBKR API 与第三方行情，覆盖正股、个股期权与 SPX 指数期权；结合 Gamma 敞口（GEX）、异常期权成交（Flow）、波动与新闻情绪筛选单腿、价差、铁鹰、蝶式等结构；上线首夜运行 5,268 个决策周期、零报错。'},
     {k:['ibkr','盈透','券商','下单','api'], a:'YHS 通过 IBKR API 接行情与下单（模拟账户），期权链行情来自 OPRA 订阅，指数行情来自 Cboe 订阅。'},
     {k:['最难','成就感','最满意','代表作','代表性','最有代表','挑战','难点'], a:'最有代表性的是 YHS：把行情、信号、下单、记账、对账串成闭环，还要保证不重复下单、不记错账。它已在模拟盘真实运行，细节见页面第一个项目。'},
     {k:['情绪','新闻','舆情','因子','词典','打分'], a:'新闻情绪是轮动回测的延伸实验：416 条真实财经新闻标题、词典法评分；8 个调仓月里 5 个月的选股名单因此变化。样本仅 8 个月，只作管道演示。'},
     {k:['论文','r-svm','rsvm','发表','期刊'], a:'会议论文第二作者：Research on Phishing Website Detection Based on R-SVM Algorithm，JPCS 1757 (2021) 012058（EI 收录）。题目是钓鱼网页检测，实验数据为 KDD99 数据集。'},
     {k:['毕设','毕业设计','影评','豆瓣','情感分析','文本分类'], a:'本科毕设：豆瓣 89.8 万条影评做 1-5 星分类，多项式朴素贝叶斯准确率 91.32%，为对比模型中最好。'},
     {k:['matlab','java','c语言'], a:'主力语言是 Python；MATLAB 用于 R-SVM 论文实验，Java、C 是本科课程语言。'},
-    {k:['技能','会什么','技术栈','python','sql','编程','skills'], a:'主要技能：Python、SQL、pandas、NumPy、Backtrader、scikit-learn、SQLite/MySQL、Hadoop、Git、Linux；量化方面用过 IBKR API。页面“技能与证据”一节有逐项出处。'},
+    {k:['技能','会什么','技术栈','python','sql','编程','skills'], a:'主要技能：Python、SQL、pandas、NumPy、Backtrader、scikit-learn、SQLite/MySQL、Hadoop、Git、Linux；量化方面用过 IBKR API；AI 工具方面用 Claude Code、OpenAI Codex、DeepSeek、Kimi、Grok 做多模型协作开发与复审。页面“技能与证据”一节有逐项出处。'},
     {k:['数学','概率','统计','随机过程','建模','背景'], a:'数学与统计背景：本科数据科学专业，硕士在修概率论与随机过程、数学金融、定量分析方法，衍生品定价与随机模型是本学期重点。'},
     {k:['课程','学过什么','上过'], a:'本学期五门课：Python for Data Science、Derivatives（金融衍生品）、数学金融、定量分析方法、概率论与随机过程。'},
     {k:['gpa','绩点','成绩','排名'], a:'本科 GPA 84.16/100，专业前 15%。'},
-    {k:['学校','教育','硕士','本科','专业','大学','university','major'], a:'硕士：北师香港浸会大学（BNBU）数据科学（量化金融与风险管理专修）在读；本科：湖南财政经济学院数据科学与大数据技术（理学学士），专业前 15%。'},
+    {k:['学校','教育','硕士','本科','专业','大学','university','major'], a:'硕士：北师香港浸会大学（BNBU）数据科学（量化金融与风险管理专修）在读；本科：湖南财政经济学院数据科学与大数据技术（工学学士），专业前 15%。'},
     {k:['211','985','双一流'], a:'本科和硕士都不是 985/211，简历如实写。替代证据是三个完整交付的项目、一篇 EI 论文和两次省级竞赛奖——代码都在 GitHub 上可查。'},
     {k:['英语','雅思','ielts','语言','四级','英文'], a:'IELTS 6.0，大学英语四级；BNBU 是全英文授课环境，日常读英文文档与论文。'},
     {k:['cfa','frm','证书'], a:'目前没有 CFA/FRM 证书，正在评估报考安排。这份简历的卖点是项目和代码，不是证书。'},
