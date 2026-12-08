@@ -339,7 +339,7 @@ html.op-motion #op-panel{opacity:0;}
       
       <p class="repo-link">代碼倉庫：<a href="https://github.com/licai666/paper-desk" target="_blank" rel="noopener">github.com/licai666/paper-desk</a></p>
       
-          <ul class="detail-list detail-only"><li>價格快速波動時考慮單腿或方向性價差，盤面相對平穩時結合 GEX（Gamma 敞口）熱力圖評估鐵鷹或蝶式組合。</li><li>參考市場新聞和情緒，手動調整模擬策略的信號規則；用隔夜持倉測試事件風險——遇美國 CPI 等重要數據公佈，程序暫緩開倉；缺少財經日曆時，程序單獨標記數據缺失。</li><li>為 Grok 和 Muse 設計對照任務：隱藏既有策略結論，讓模型獨立讀圖判斷；提供候選交易時，要求模型說明採納、否決或調整倉位的理由；另由程序校驗合約報價和計劃時效。</li><li>公開了一個同架構的框架演示倉庫（示例策略＋合成數據，倉庫名 paper-desk）；真實策略、真實行情與券商連接不公開。</li><li>开发与复核分工：Claude Code、OpenAI Codex 与 DeepSeek 协作开发、调试与测试策略逻辑和订单执行模块，Kimi 独立离线复审，Grok 辅助盘后复盘；模拟成交与券商记录逐笔核对，信号回放复盘参数、限价与止盈设置。</li></ul>
+          <ul class="detail-list detail-only"><li>價格快速波動時考慮單腿或方向性價差，盤面相對平穩時結合 GEX（Gamma 敞口）熱力圖評估鐵鷹或蝶式組合。</li><li>參考市場新聞和情緒，手動調整模擬策略的信號規則；用隔夜持倉測試事件風險——遇美國 CPI 等重要數據公佈，程序暫緩開倉；缺少財經日曆時，程序單獨標記數據缺失。</li><li>判斷環節選用常駐雲端的 Grok 與 Muse：美股交易時段對應北京時間深夜，雲端實例 24 小時在線，不受本地設備開關機影響。為二者設計對照任務——隱藏既有策略結論，讓模型獨立讀圖判斷；提供候選交易時，要求說明採納、否決或調整倉位的理由；最後由程序校驗合約報價與計劃時效。</li><li>公開了一個同架構的框架演示倉庫（示例策略＋合成數據，倉庫名 paper-desk）；真實策略、真實行情與券商連接不公開。</li><li>开发与复核分工：Claude Code、OpenAI Codex 与 DeepSeek 协作开发、调试与测试策略逻辑和订单执行模块，Kimi 独立离线复审，Grok 辅助盘后复盘；模拟成交与券商记录逐笔核对，信号回放复盘参数、限价与止盈设置。</li></ul>
           <div class="card-controls detail-only">
             <button type="button" class="btn-collapse" data-action="collapse">收起 ×</button>
           </div>
